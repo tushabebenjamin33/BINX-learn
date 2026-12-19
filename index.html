@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>BINX</title>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>BINX</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#0b0906;color:#f5efe2;padding:18px 16px 95px}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}body{font-family:Arial;margin:0;background:#0b0906;color:#f5efe2;padding:18px 16px 95px}
 .top{display:flex;justify-content:space-between;align-items:center}.logo{font-family:Georgia;color:#e8c476;font-size:28px;font-weight:bold}
 .pill{border:1px solid #8a6d2f;color:#e8c476;border-radius:30px;padding:7px 12px;font-size:13px;background:#211a0d}
 .welcome{color:#b8ab90;margin-top:24px;font-size:18px}.name{font-family:Georgia;font-size:44px;font-weight:bold}
@@ -13,102 +13,4 @@
 button{background:#eec97e;border:0;padding:15px 26px;border-radius:35px;font-weight:bold;font-size:16px;color:#111;margin:5px}
 .unlock{margin-top:16px;background:linear-gradient(135deg,#2a2110,#171208);border:1px solid #8a6d2f;border-radius:24px;padding:18px;display:flex;gap:15px;align-items:center}
 .lock{background:#eec97e;color:#000;font-size:28px;padding:16px;border-radius:18px}
-.grid{display:flex;gap:12px;margin-top:14px}.mini{flex:1;background:#171410;border-radius:22px;padding:18px}.mini b{font-family:Georgia;font-size:28px}.mini span{color:#b8ab90}
-h3{font-family:Georgia;font-size:30px;margin:26px 0 2px}.sub{color:#e8c476}
-.row{display:flex;gap:14px;overflow-x:auto;padding:16px 0}
-.mcard{min-width:240px;border:1px solid #8a6d2f;border-radius:22px;overflow:hidden;background:#14100a}
-.mcard img{width:100%;height:150px;object-fit:cover;display:block}.mcard div{padding:14px}.mcard b{font-family:Georgia;font-size:21px}
-.price{color:#e8c476;border:1px solid #8a6d2f;border-radius:20px;padding:5px 10px;display:inline-block;margin-top:8px}
-#box{display:none;position:fixed;inset:0;background:#0b0906;z-index:99;overflow-y:auto}
-.topic img.main{width:100%;height:300px;object-fit:cover;display:block}
-.topic .in{padding:22px 20px 60px;line-height:1.8;font-size:18px}
-.topic h1{font-family:Georgia;font-size:42px;color:#f0d08a;margin:10px 0}
-.topic h2{font-family:Georgia;font-size:28px;color:#e8c476;margin-top:34px}
-.topic img.sec{width:100%;height:220px;object-fit:cover;border-radius:20px;border:1px solid #8a6d2f;margin:12px 0}
-.goldbox{background:#211a0d;border:1px solid #e8c476;border-radius:18px;padding:18px;margin:18px 0}
-.close{position:fixed;top:16px;right:16px;background:#000;color:#e8c476;border:2px solid #e8c476;width:48px;height:48px;border-radius:50%;font-size:20px;z-index:100;padding:0}
-input{padding:15px;border-radius:12px;border:1px solid #e8c476;background:#000;color:#fff;width:90%;text-align:center;font-size:18px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#100d08;border-top:1px solid #33270f;display:flex;justify-content:space-around;padding:12px 5px;text-align:center;color:#cbbd9d;font-size:13px;z-index:10}
-.nav b{color:#e8c476;font-size:24px;display:block}
-</style></head><body>
-<div class="top"><div><span class="logo">BINX</span> <span class="pill">NO ADS</span></div><div><span class="pill">🔥 1d</span> <span class="pill">✨ <span id="xp">0</span> XP</span></div></div>
-<div class="welcome">Welcome back,</div><div class="name" id="username" onclick="changeName()">...</div>
-<div class="hero"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1000"><div>
-<span class="tag">Continue · No Ads</span><h2>Start with 5K</h2>One payment opens ALL 8 topics<br><br>
-<button onclick="openL('Dropshipping')">▶ Resume</button></div></div>
-<div class="unlock" onclick="pay()"><div class="lock">🔒</div><div><b style="font-size:20px;color:#f0d08a">Unlock ALL Money · Sh. 5,000 once</b><br><span style="color:#cbbd9d">All 8 topics open · MTN & Airtel</span></div><div style="font-size:28px;color:#e8c476">→</div></div>
-<div class="grid"><div class="mini">🎓<br><b>20 min</b><br><span>Daily Goal</span></div><div class="mini">🎓<br><b id="done">0</b><br><span>Topics Done</span></div></div>
-<h3>Make Money · 8 Ways</h3><div class="sub">✨ One 5,000 unlocks all 8 topics</div>
-<div class="row" id="row"></div>
-<h3>🎓 Education FREE</h3><div style="color:#b8ab90">Maths • English • Science</div>
-<h3>📈 Trading</h3><div style="color:#b8ab90">Charts • Risk • Entries</div>
-<div id="box"></div>
-<div class="nav"><div onclick="scrollTo(0,0)"><b>⌂</b>Home</div><div onclick="document.getElementById('row').scrollIntoView()"><b>$</b>Earn</div><div><b>◎</b>Explore</div><div><b>📖</b>Library</div><div onclick="changeName()"><b>👤</b>Profile</div></div>
-<script>
-let paid=localStorage.getItem('binx')=='yes';
-let name=localStorage.getItem('binx_name');
-if(!name){name=prompt('Welcome to BINX 🔥 Your name?')||'Friend';localStorage.setItem('binx_name',name)}
-document.getElementById('username').textContent=name;
-document.getElementById('xp').textContent=localStorage.getItem('binx_xp')||0;
-document.getElementById('done').textContent=localStorage.getItem('binx_done')||0;
-function changeName(){let n=prompt('Your name?',name);if(n){name=n;localStorage.setItem('binx_name',n);document.getElementById('username').textContent=n}}
-function closeBox(){document.getElementById('box').style.display='none'}
-const P=id=>'https://images.unsplash.com/photo-'+id+'?w=1000';
-const T={
-'Dropshipping':{img:'1566576721346-d4a3b4eaeb55',intro:'You sell a product you do not own. Customer orders from you, you buy from supplier, supplier/boda delivers, you keep profit. You need phone + transport, no shop, no stock.',sec:[
-['1. Pick ONE product','1441986300917-64674bd600d8','Do not sell everything. Pick one thing people buy daily: earphones, phone covers, watches, shoes, bags, beauty products. Ask yourself: do my friends buy this? If yes, good product.'],
-['2. Find supplier in Uganda','1556742049-0cfed4f6a45d','Go to Kikuubo / town wholesale shops. Ask price in 3 shops. Example earphones: Shop A 10,000, Shop B 8,000, Shop C 7,500. Choose cheap + good quality. Take clear photos and video of product working.'],
-['3. Set your price','1554224155-6726b3ff858f','Buy 8,000, sell 15,000-18,000. Profit must cover boda 3,000-5,000 and data. If profit is only 1,000, product is bad. Write price clearly, no hiding.'],
-['4. Post every day','1611162617213-7d7a39e9b1d7','WhatsApp Status morning + evening, TikTok video showing product. Write: Earphones 15,000, pay on delivery, Kampala. Put your WhatsApp number. One post is not enough, post 7 days.'],
-['5. When order comes','1586880244406-556ebe35f282','Confirm name, place, phone. Buy from supplier, send boda, customer pays cash/Mobile Money on delivery. Example: receive 15,000, supplier 8,000, boda 3,000, profit 4,000. Repeat.'],
-['⚠️ Mistakes','1454165804606-c3d57bc86b40','Taking customer money then disappearing kills trust. Selling fake product. Posting once then giving up. Start small, be honest, answer messages fast.']]},
-'Affiliate Marketing':{img:'1556740738-b6a63e27c4df',intro:'You promote another person product with your special link. When someone buys through your link, company pays you commission. No stock, no delivery.',sec:[
-['1. Join free','1460925895917-afdab827c52f','Jumia affiliate, online courses, apps, BINX. Register with phone/email, get your link/code.'],
-['2. Your link is money','1512941937669-90a1b58e7e9c','Normal link pays nobody. Only your special link tracks you. Save it in notes.'],
-['3. Make content','1611162617213-7d7a39e9b1d7','Show problem + solution. Video: 3 phones under 300k. Poster: cheap earphones. Do not spam groups with only link.'],
-['4. Get paid','1554224155-6726b3ff858f','Commission adds up, withdraw to Mobile Money/bank at minimum payout. First sale is hardest, then repeat.']]},
-'TikTok Money':{img:'1611162617213-7d7a39e9b1d7',intro:'Truth: Uganda TikTok does not pay views like America. Money comes from selling products, brands paying you, and live gifts.',sec:[
-['1. Pick one topic','1522202176988-66273c2fd55f','Comedy, school tips, money tips, phone tricks, farming, repair. One topic so people know you.'],
-['2. Hook in 3 seconds','1492691527719-9d1e07e534b4','Start: Stop! Do not buy a phone before this. Or: 3 ways students make money. If first 3 seconds boring, people scroll.'],
-['3. Post daily','1516035069371-29a1b244cc32','1 video per day, clean light, face camera, speak loud. 30 days = 30 chances to blow.'],
-['4. Sell from videos','1556742049-0cfed4f6a45d','WhatsApp number in bio. Sell notes, earphones, posters, services. Brands pay 20k-100k at 5k-10k followers.']]},
-'Selling Notes':{img:'1456513080510-7bf3a84b82f8',intro:'Students pay for summarized notes, past papers and revision questions as PDF on WhatsApp. Perfect if you are in school.',sec:[
-['1. Pick subject','1481627834876-b7833e8f5570','S4/S6 Maths, Biology, History, CRE, English. Pick subject you understand or have good notes.'],
-['2. Make clean PDF','1455390582262-044cdead277a','Write neat, scan with phone, or type Google Docs and save PDF. Add topics, examples, past paper questions.'],
-['3. Price cheap','1554224155-6726b3ff858f','2,000-5,000 per subject, full package 10,000. Cheap price = many students buy.'],
-['4. Sell','1512941937669-90a1b58e7e9c','Post free sample page on Status/TikTok. Student pays Mobile Money, you send PDF on WhatsApp instantly.']]},
-'Phone Repair':{img:'1518770660439-4636190af475',intro:'Everyone has a phone. Screens crack, batteries die, charging ports stop. Repair people earn daily in every town.',sec:[
-['1. Learn free','1581092160562-40aa08e78837','YouTube search: screen replacement + phone model. Watch, pause, practice on dead phone first.'],
-['2. Tools','1530124566582-a618bc2615dc','Screwdriver set 15k-25k, opening tools, glue. Start small, do not buy expensive machine first.'],
-['3. First jobs','1511707171634-5f897ff02aa9','Friends and neighbours first, charge less, do clean work. Charging port, battery, screen are common.'],
-['4. Profit','1554224155-6726b3ff858f','Buy screen wholesale 35,000, charge customer 55,000. Profit 20,000 per phone. Trust brings more customers.']]},
-'Printing Business':{img:'1562564055-71e051d33c19',intro:'Photocopy, printing, passport photos, CV typing, stickers. Near school, university or offices, this is gold every day.',sec:[
-['1. Start without shop','1568667256549-094345857637','Use another person printer. You bring customers, pay printing cost, keep difference. No rent first.'],
-['2. Know prices','1554224155-6726b3ff858f','Photocopy 100-200, colour print 500-1,000, passport photo 5,000, CV typing 5,000-10,000. Ask 3 shops.'],
-['3. Customers','1522202176988-66273c2fd55f','Students, teachers, job seekers. Post WhatsApp: CV + printing + passport photos, fast.'],
-['4. Buy printer later','1612815154858-60aa4c59eaa6','Save profit, buy Epson EcoTank. Ink cheap, profit becomes big.']]},
-'Farming':{img:'1500937386664-56d1dfef3854',intro:'Start small, not big land. Chickens, rabbits, vegetables or mushrooms can start with small money and grow.',sec:[
-['1. Pick one','1499529112087-3cb3b73cec95','Vegetables ready 30-45 days. Chickens give eggs daily. Rabbits feed cheap. Pick what you can manage daily.'],
-['2. Count cost first','1554224155-6726b3ff858f','Write chicks/seeds + feed + medicine + transport. If you do not know cost, you will lose.'],
-['3. Buyer before harvest','1488459716781-31db52582fe9','Hotels, shops, market women, neighbours. Ask: if I bring eggs/vegetables, will you buy weekly?'],
-['4. Records','1454165804606-c3d57bc86b40','Book for money in/out. Profit goes to bigger round. Farming is business, not gambling.']]},
-'Freelancing':{img:'1499951360447-b19be8fe80f5',intro:'People pay you online/locally for a skill: poster design, video editing, typing, writing, managing social media.',sec:[
-['1. One skill: Canva','1561070791-2526d30994b5','Canva free on phone. Learn posters for salons, shops, churches, events. Easiest start.'],
-['2. Make samples','1558655146-9f40138edfeb','Make 10 posters for fake businesses. These samples show customers you can work.'],
-['3. First clients','1556742049-0cfed4f6a45d','Walk to local shops: I make posters 10,000. Show samples. First client is proof.'],
-['4. Go online','1460925895917-afdab827c52f','Later Fiverr/Upwork with samples and reviews. Local money first, online second.']]}
-};
-document.getElementById('row').innerHTML=Object.keys(T).map(k=>`<div class="mcard" onclick="openL('${k}')"><img src="${P(T[k].img)}"><div><b>${k}</b><br><span class="price">${paid?'▶ Open Topic':'🔒 Included in Unlock'}</span></div></div>`).join('');
-function openL(k){if(!paid){pay();return}
-let t=T[k],b=document.getElementById('box');b.style.display='block';b.scrollTop=0;
-b.innerHTML=`<button class="close" onclick="closeBox()">✕</button><div class="topic"><img class="main" src="${P(t.img)}"><div class="in">
-<span class="tag">💰 Money Topic</span><h1>${k}</h1><p>${t.intro}</p>
-<div class="goldbox">🎯 <b>Goal:</b> Finish topic, do task today, earn first money. Scroll down 👇</div>
-${t.sec.map(s=>`<h2>${s[0]}</h2><img class="sec" src="${P(s[1])}"><p>${s[2]}</p>`).join('')}
-<div class="goldbox">✅ <b>Your Task Today</b><br>Do step 1 now, not tomorrow. Small action beats reading only.</div>
-<button onclick="finish()">✅ Finish Topic +50 XP</button>
-</div></div>`}
-function finish(){let xp=+(localStorage.getItem('binx_xp')||0)+50;let d=+(localStorage.getItem('binx_done')||0)+1;localStorage.setItem('binx_xp',xp);localStorage.setItem('binx_done',d);document.getElementById('xp').textContent=xp;document.getElementById('done').textContent=d;closeBox();alert('Well done '+name+' 🔥 +50 XP')}
-function pay(){let b=document.getElementById('box');b.style.display='block';b.innerHTML='<button class="close" onclick="closeBox()">✕</button><div class="topic"><div class="in" style="padding-top:80px"><h1>🔓 Unlock ALL 8 Topics</h1><p>Pay <b>5,000 UGX once</b><br>MTN/Airtel: <b>0700 000 000</b> TEST<br>All topics open, no extra payment</p><input id="code" placeholder="Enter code"><br><br><button onclick="check()">Open All</button><p>Test code: BINX5K</p></div></div>'}
-function check(){if(document.getElementById('code').value.trim().toUpperCase()=='BINX5K'){localStorage.setItem('binx','yes');paid=true;alert('All 8 unlocked '+name+' 🔥');location.reload()}else alert('Wrong code')}
-</script></body></html>
+.grid{display:flex;gap:12px;margin-top:14px}.mini{flex:1;background:#171

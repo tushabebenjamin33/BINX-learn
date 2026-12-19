@@ -1,0 +1,6 @@
+{
+  "name": "BINX",
+  "description": "Free money and education lessons with interactive quizzes, notes, and a black-and-gold experience with no ads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

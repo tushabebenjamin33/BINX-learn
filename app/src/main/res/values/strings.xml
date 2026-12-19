@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">BINX</string>
+    <string name="tagline">Money &amp; education. Free. No ads.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_library">My Learning</string>
+    <string name="nav_profile">Profile</string>
+    <string name="search_courses_hint">Search money &amp; education lessons</string>
+    <string name="continue_learning">Continue · No Ads</string>
+    <string name="featured_courses">Money &amp; Education</string>
+    <string name="recommended_for_you">Picked For You</string>
+    <string name="start_course">Start Course</string>
+    <string name="continue_lesson">Continue Lesson</string>
+    <string name="review_course">Review Course</string>
+    <string name="mark_complete">Mark Complete</string>
+    <string name="completed_label">Completed</string>
+    <string name="take_quiz">Take Course Quiz</string>
+    <string name="lesson_notes">My Lesson Notes</string>
+    <string name="save_note">Save Note</string>
+    <string name="delete_note">Delete Note</string>
+    <string name="note_hint">Write a key takeaway, question, or summary…</string>
+    <string name="note_saved">Note saved</string>
+    <string name="empty_active_title">No active courses yet</string>
+    <string name="empty_active_body">Explore free money and education lessons and tap Start Course to begin.</string>
+    <string name="empty_saved_title">Nothing bookmarked yet</string>
+    <string name="empty_saved_body">Tap the bookmark icon on any course to save it for later.</string>
+    <string name="empty_notes_title">Your study notebook is empty</string>
+    <string name="empty_notes_body">Add personal notes while reading any lesson and they will appear right here.</string>
+    <string name="empty_search_title">No matching lessons</string>
+    <string name="empty_search_body">Try another keyword or clear your filters to browse all money and education lessons.</string>
+    <string name="daily_goal_label">Daily goal</string>
+    <string name="appearance_label">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+</resources>

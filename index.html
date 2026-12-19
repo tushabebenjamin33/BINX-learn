@@ -1,53 +1,83 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>BINX</title><style>
-body{font-family:Arial;margin:0;background:#0b0906;color:#f5efe2;padding:18px 16px 90px}*{box-sizing:border-box}
+body{font-family:Arial;margin:0;background:#0b0906;color:#f5efe2;padding:18px 16px 90px}
 .logo{font-family:Georgia;color:#e8c476;font-size:28px;font-weight:bold}.pill{border:1px solid #8a6d2f;color:#e8c476;border-radius:30px;padding:6px 11px}
 .name{font-family:Georgia;font-size:42px;font-weight:bold}.hero{margin-top:15px;border:1px solid #8a6d2f;border-radius:24px;overflow:hidden;position:relative}
 .hero img{width:100%;height:260px;object-fit:cover;filter:brightness(.55);display:block}.hero div{position:absolute;bottom:0;left:0;right:0;padding:18px;background:linear-gradient(transparent,#000)}
 button{background:#eec97e;border:0;padding:14px 22px;border-radius:30px;font-weight:bold;margin:5px}
-.big,.unlock{background:#171410;border:1px solid #8a6d2f;border-radius:20px;padding:18px;margin-top:13px}
+.big{background:#171410;border:1px solid #8a6d2f;border-radius:20px;padding:18px;margin-top:13px}
 h3{font-family:Georgia;font-size:28px;margin:8px 0}.row{display:flex;gap:12px;overflow-x:auto;padding:12px 0}
-.card{min-width:220px;border:1px solid #8a6d2f;border-radius:20px;overflow:hidden;background:#14100a}.card img{width:100%;height:135px;object-fit:cover;display:block}.card div{padding:12px}
+.card{min-width:220px;border:1px solid #8a6d2f;border-radius:20px;overflow:hidden}.card img{width:100%;height:135px;object-fit:cover;display:block}.card div{padding:12px}
 .price{color:#e8c476;border:1px solid #8a6d2f;border-radius:20px;padding:4px 9px;display:inline-block;margin-top:7px}
 #box{display:none;position:fixed;inset:0;background:#0b0906;z-index:99;overflow-y:auto}.main{width:100%;height:270px;object-fit:cover}
-.in{padding:20px 18px 55px;line-height:1.7;font-size:18px}.in h1{font-family:Georgia;color:#f0d08a}.in h2{font-family:Georgia;color:#e8c476;margin-top:28px}
+.in{padding:20px 18px 55px;line-height:1.7;font-size:18px}.in h1{font-family:Georgia;color:#f0d08a}.in h2{font-family:Georgia;color:#e8c476}
 .gold{background:#211a0d;border:1px solid #e8c476;border-radius:16px;padding:16px;margin:15px 0}
 .paper{background:#fff8e7;color:#111;border-radius:18px;padding:20px}.paper h2{color:#111;text-align:center}
-.close{position:fixed;top:15px;right:15px;background:#000;color:#e8c476;border:2px solid #e8c476;width:47px;height:47px;border-radius:50%;z-index:9}
-input{padding:14px;border-radius:11px;border:1px solid #e8c476;background:#000;color:#fff;width:90%;text-align:center;font-size:18px;margin:7px 0}
-.ans{display:block;width:100%;text-align:left;background:#211a0d;color:#fff;border:1px solid #e8c476}.paper .ans{background:#fff;color:#111;border-color:#999}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#100d08;display:flex;justify-content:space-around;padding:11px;text-align:center;font-size:13px;z-index:50}.nav b{color:#e8c476;font-size:23px;display:block}
+.close{position:fixed;top:15px;right:15px;background:#000;color:#e8c476;border:2px solid #e8c476;width:47px;height:47px;border-radius:50%}
+input{padding:14px;border-radius:11px;background:#000;color:#fff;width:90%;text-align:center;font-size:18px;margin:7px 0;border:1px solid #e8c476}
+.ans{display:block;width:100%;text-align:left;background:#211a0d;color:#fff;border:1px solid #e8c476}.paper .ans{background:#fff;color:#111}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#100d08;display:flex;justify-content:space-around;padding:11px;text-align:center;font-size:13px}.nav b{color:#e8c476;font-size:23px;display:block}
 </style></head><body>
 <span class="logo">BINX</span> <span class="pill">NO ADS</span> <span style="float:right" class="pill">XP <span id="xp">0</span></span>
-<p>Welcome back,</p><div class="name" id="username" onclick="profile()">...</div>
-<div class="hero"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1000"><div><h2>Start with 5K</h2>8 Secret Ways + Trading Full<br><button onclick="openL(0)">Resume</button></div></div>
-<div class="unlock" onclick="pay()"><b style="color:#f0d08a">🔒 Unlock ALL 5,000 once</b><br>Airtel Money 0758 031 419</div>
-<h3 id="ways">Make Money · 8 Secret Ways</h3><div class="row" id="row"></div>
-<div class="big" id="eduSec" onclick="edu()"><h3>🎓 Education FREE</h3>P7 • S4 • S6 Past Papers + Guide<br><span class="price">Choose Class</span></div>
-<div class="big" onclick="trading()"><h3>📈 Trading Full</h3>All Strategies + Analysis<br><span class="price" id="tradeTag">🔒 Unlock</span></div>
+<p>Welcome back,</p><div class="name" id="username" onclick="profile()">Friend</div>
+<div class="hero"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1000"><div><h2>Start with 5K</h2>8 Secret Ways + Trading<br><button onclick="openL(0)">Resume</button></div></div>
+<div class="big" onclick="pay()"><b>🔒 Unlock ALL 5,000</b><br>Airtel 0758 031 419 Batondana John</div>
+<h3 id="ways">8 Secret Ways</h3><div class="row" id="row"></div>
+<div class="big" id="eduSec" onclick="edu()"><h3>🎓 Education FREE</h3>P7 S4 S6 Past Papers + Guide<br><span class="price">Choose Class</span></div>
+<div class="big" onclick="trading()"><h3>📈 Trading Full</h3>Strategies + Analysis<br><span class="price" id="tradeTag">🔒 Unlock</span></div>
 <div id="box"></div>
 <div class="nav"><div onclick="closeBox();scrollTo(0,0)"><b>⌂</b>Home</div><div onclick="closeBox();ways.scrollIntoView()"><b>$</b>Earn</div><div onclick="closeBox();eduSec.scrollIntoView()"><b>◎</b>Explore</div><div onclick="library()"><b>📖</b>Library</div><div onclick="profile()"><b>👤</b>Profile</div></div>
 <script>
-var paid=localStorage.binx=="yes",name=localStorage.binx_name||prompt("Welcome BINX, your name?")||"Friend";
-localStorage.binx_name=name;username.textContent=name;xp.textContent=localStorage.binx_xp||0;
-if(paid)tradeTag.textContent="Open Trading";
-function closeBox(){box.style.display="none"}
-function addXP(n){localStorage.binx_xp=+(localStorage.binx_xp||0)+n;xp.textContent=localStorage.binx_xp}
-function P(id){return "https://images.unsplash.com/photo-"+id+"?w=1000"}
-var CODES="8270 1860 6390 6191 6734 7265 1466 5426 6578 9322 2685 1769 7949 3433 6311 6051 7420 2184 5555 4385 7396 9666 3558 8849 3047 3747 1189 3734 4005 5658 2899 8734 2267 2528 4556 4890 9838 6393 9792 9433 8513 3612 8041 7235 6486 8099 1775 9226 4152 2585".split(" ");
-var T=[
-["Dropshipping","1566576721346-d4a3b4eaeb55","Sell product you do not own, supplier/boda delivers, profit yours.","Pick one product people buy daily|Find Kikuubo supplier, photos|Buy 8k sell 15k|Post Status/TikTok daily|Order: buy, boda, customer pays"],
-["Affiliate","1556740738-b6a63e27c4df","Promote link, company pays commission.","Join Jumia/apps free|Get your link|Post problem+solution|Withdraw Mobile Money"],
-["TikTok Money","1611162617213-7d7a39e9b1d7","Money from selling, brands, gifts.","Pick one topic|Hook first 3 seconds|Post daily 30 days|WhatsApp in bio, sell"],
-["Selling Notes","1456513080510-7bf3a84b82f8","Students pay notes PDF.","Pick S4/S6 subject|Make neat PDF|Price 2k-5k, pack 10k|Free sample, pay, send"],
-["Phone Repair","1518770660439-4636190af475","Screens and batteries break daily.","Learn YouTube, practice dead phone|Tools 15k-25k|Friends first cheap|Buy screen 35k charge 55k"],
-["Printing","1562564055-71e051d33c19","Photocopy, passport, CV near school.","Use other printer first|Photocopy 100-200, passport 5k|Students/teachers|Save buy Epson"],
-["Farming","1500937386664-56d1dfef3854","Chickens, rabbits, vegetables small.","Pick one|Count feed/medicine cost|Find buyer first|Keep money book"],
-["Freelancing","1499951360447-b19be8fe80f5","Posters, editing, typing paid.","Learn Canva free|Make 10 samples|Shops poster 5k-15k|Fiverr later"]];
-row.innerHTML=T.map(function(t,i){return '<div class="card" onclick="openL('+i+')"><img style="'+(paid?"":"filter:blur(9px) brightness(.55)")+'" src="'+P(t[1])+'"><div><b>'+(paid?t[0]:"🔒 Secret Way "+(i+1))+'</b><br><span class="price">'+(paid?"Open":"Unlock to See")+'</span></div></div>'}).join("");
-function openL(i){var t=T[i];box.style.display="block";box.scrollTop=0;
-if(!paid){box.innerHTML='<button class="close" onclick="closeBox()">X</button><img class="main" style="filter:blur(10px) brightness(.55)" src="'+P(t[1])+'"><div class="in"><h1>Secret Way '+(i+1)+'</h1><p>Hidden until unlock. 5,000 opens all 8 + Trading.</p><button onclick="pay()">Unlock 5,000</button></div>';return}
-box.innerHTML='<button class="close" onclick="closeBox()">X</button><img class="main" src="'+P(t[1])+'"><div class="in"><h1>'+t[0]+'</h1><p>'+t[2]+'</p>'+t[3].split("|").map(function(s,j){return "<h2>Step "+(j+1)+"</h2><p>"+s+"</p>"}).join("")+'<div class="gold">Task: Do step 1 today.</div><button onclick="finish()">Finish +50 XP</button></div>'}
-function finish(){addXP(50);closeBox();alert("Well done "+name)}
-var EDU={
-P7:{Mathematics:[["3/4 + 1/2 = ?",["1","1 1/4","5/6"],1,"3/4+2/4=5/4=1 1/4"],["15% of 200,000?",["20,000","30,000","15,000"],1,"15/100x200,000=30,000"],["Area 8cm by 5cm?",["13","40cm2","26"],1,"8x5=40"],["x+7=15, x=?",["8","22","7"],0,"15-7=8"]],
-English:[["She ___ daily.",["go","goes","gone"],1,"She goes"],["Plural of child?",["childs","children","childes
+var paid=localStorage.binx=="yes";
+var myname=localStorage.binx_name||"Friend";
+document.getElementById("username").textContent=myname;
+document.getElementById("xp").textContent=localStorage.binx_xp||0;
+if(paid)document.getElementById("tradeTag").textContent="Open Trading";
+function closeBox(){document.getElementById("box").style.display="none"}
+function show(html){var b=document.getElementById("box");b.style.display="block";b.scrollTop=0;b.innerHTML='<button class="close" onclick="closeBox()">X</button>'+html}
+function addXP(n){localStorage.binx_xp=+(localStorage.binx_xp||0)+n;document.getElementById("xp").textContent=localStorage.binx_xp}
+function img(id){return "https://images.unsplash.com/photo-"+id+"?w=1000"}
+var topics="Dropshipping|1566576721346-d4a3b4eaeb55|Sell product you do not own, profit yours|Pick one product;Find Kikuubo supplier;Buy 8k sell 15k;Post daily;Order buy boda customer pays~Affiliate|1556740738-b6a63e27c4df|Promote link get commission|Join free;Get link;Post solution;Withdraw money~TikTok Money|1611162617213-7d7a39e9b1d7|Selling brands gifts|One topic;Hook 3 seconds;Post daily;WhatsApp bio sell~Selling Notes|1456513080510-7bf3a84b82f8|Students pay PDF|Pick subject;Make PDF;Price 2k-5k;Sample pay send~Phone Repair|1518770660439-4636190af475|Screens batteries daily|Learn YouTube;Tools 15k;Friends first;Buy 35k charge 55k~Printing|1562564055-71e051d33c19|Photocopy passport CV|Use other printer;Prices low;Students customers;Buy Epson~Farming|1500937386664-56d1dfef3854|Chickens vegetables|Pick one;Count cost;Buyer first;Money book~Freelancing|1499951360447-b19be8fe80f5|Posters editing paid|Learn Canva;10 samples;Shops 5k-15k;Fiverr later".split("~");
+var cards="";
+for(var i=0;i<topics.length;i++){var t=topics[i].split("|");cards+='<div class="card" onclick="openL('+i+')"><img style="'+(paid?"":"filter:blur(9px) brightness(.55)")+'" src="'+img(t[1])+'"><div><b>'+(paid?t[0]:"🔒 Secret Way "+(i+1))+'</b><br><span class="price">'+(paid?"Open":"Unlock")+'</span></div></div>'}
+document.getElementById("row").innerHTML=cards;
+function openL(i){var t=topics[i].split("|");
+if(!paid){show('<img class="main" style="filter:blur(10px) brightness(.55)" src="'+img(t[1])+'"><div class="in"><h1>Secret Way '+(i+1)+'</h1><p>Hidden until unlock.</p><button onclick="pay()">Unlock 5,000</button></div>');return}
+var steps=t[3].split(";"),h="";
+for(var j=0;j<steps.length;j++)h+="<h2>Step "+(j+1)+"</h2><p>"+steps[j]+"</p>";
+show('<img class="main" src="'+img(t[1])+'"><div class="in"><h1>'+t[0]+"</h1><p>"+t[2]+"</p>"+h+'<button onclick="finish()">Finish +50 XP</button></div>')}
+function finish(){addXP(50);closeBox();alert("Well done "+myname)}
+function pay(){show('<div class="in" style="padding-top:80px"><h1>Unlock ALL</h1><div class="gold">Pay 5,000 Airtel<br><b>0758 031 419</b><br>Batondana John</div><input id="phone" placeholder="Your phone"><button onclick="wa()">I Paid WhatsApp</button><hr><input id="code" placeholder="BINX-0000"><button onclick="check()">Open All</button></div>')}
+function wa(){var p=document.getElementById("phone").value;if(!p){alert("Type phone");return}location.href="https://wa.me/256758031419?text="+encodeURIComponent("Hello BINX I paid 5000 name "+myname+" number "+p+" sending screenshot send code")}
+function check(){var codes="8270 1860 6390 6191 6734 7265 1466 5426 6578 9322 2685 1769 7949 3433 6311 6051 7420 2184 5555 4385 7396 9666 3558 8849 3047 3747 1189 3734 4005 5658 2899 8734 2267 2528 4556 4890 9838 6393 9792 9433 8513 3612 8041 7235 6486 8099 1775 9226 4152 2585".split(" ");var c=document.getElementById("code").value.trim().toUpperCase().replace("BINX-","");if(codes.indexOf(c)>=0){localStorage.binx="yes";alert("Unlocked");location.reload()}else alert("Wrong code")}
+function profile(){show('<div class="in" style="padding-top:80px"><h1>'+myname+'</h1><div class="gold">XP '+(localStorage.binx_xp||0)+"<br>Unlock "+(paid?"YES":"No")+'</div><button onclick="changeName()">Change Name</button></div>')}
+function changeName(){var n=prompt("Your name?",myname);if(n){myname=n;localStorage.binx_name=n;document.getElementById("username").textContent=n;profile()}}
+function library(){var h='<div class="in" style="padding-top:80px"><h1>Library</h1>';for(var i=0;i<topics.length;i++){var t=topics[i].split("|");h+='<button class="ans" onclick="openL('+i+')">'+(paid?t[0]:"Secret Way "+(i+1))+"</button>"}h+='<button class="ans" onclick="edu()">Past Papers</button><button class="ans" onclick="trading()">Trading</button></div>';show(h)}
+function trading(){
+if(!paid){show('<img class="main" style="filter:blur(8px) brightness(.55)" src="'+img("1611974789855-9c2a0a7236a3")+'"><div class="in"><h1>Trading Full</h1><p>Strategies + analysis hidden.</p><button onclick="pay()">Unlock 5,000</button></div>');return}
+var s="Trend|Uptrend buy only, downtrend sell only, sideways wait~Support Resistance|Buy support floor, sell resistance ceiling after confirmation~Breakout|Strong break + retest enter, wick back fake wait~Pullback|Trend up return support bullish candle buy~Candlesticks|Engulfing buyers, pin bar rejection, doji wait~Moving Average|Above 50MA up, below down~RSI|Below 30 bounce, above 70 fall, use support~MACD|Cross up bullish, cross down bearish~Risk|Risk 1 percent, stop loss always, aim 1 to 2~Lot Size|Small account 0.01~Real Analysis|Gold uptrend pullback support engulfing RSI 32: buy bias, stop below support, profit resistance. Education not advice~Daily Plan|Trend levels wait risk journal demo 30 days".split("~");
+var h='<img class="main" src="'+img("1611974789855-9c2a0a7236a3")+'"><div class="in"><h1>Trading Strategies</h1><p>Never trade rent money.</p>';
+for(var i=0;i<s.length;i++){var a=s[i].split("|");h+="<h2>"+a[0]+"</h2><p>"+a[1]+"</p>"}
+show(h+'<button onclick="finish()">Finish +50 XP</button></div>')}
+</script>
+<script>
+var papers={
+"P7 Mathematics":"3/4+1/2=?|1|1 1/4|5/6|1|3/4+2/4=1 1/4~15% of 200000?|20000|30000|15000|1|15/100 x 200000=30000~Area 8 by 5?|13|40cm2|26|1|8x5=40~x+7=15 x?|8|22|7|0|15-7=8",
+"P7 English":"She ___ daily|go|goes|gone|1|She goes~Plural child?|childs|children|childes|1|Children~___ apple|A|An|The|1|An vowel~Opposite brave?|strong|cowardly|fast|1|Cowardly",
+"P7 Science":"Water formula?|CO2|H2O|O2|1|H2O~Food made in?|Root|Leaf|Stem|1|Leaf~Pull to earth?|Friction|Gravity|Magnet|1|Gravity~Mammal?|Frog|Bat|Lizard|1|Bat",
+"S4 Mathematics":"2x-5=11 x?|3|8|16|1|2x=16~Gradient y=3x+2?|2|3|5|1|m=3~sin30?|1|0.5|0|1|Half~Mean 4,6,10?|6|6.7|20|1|20/3=6.7",
+"S4 Biology":"Powerhouse cell?|Nucleus|Mitochondria|Ribosome|1|Energy~Oxygen carried?|White|Red cells|Platelets|1|Red~Filters blood?|Liver|Kidney|Lung|1|Kidney~DNA shape?|Line|Double helix|Square|1|Helix",
+"S4 English":"Good ___ Maths|in|at|on|1|Good at~Rapid means?|Slow|Fast|Weak|1|Fast~If I ___ rich|am|was|were|2|Were~Synonym happy?|Sad|Glad|Angry|1|Glad",
+"S6 Mathematics":"Derivative x3?|x2|3x2|3x|1|3x2~log1000?|2|3|10|1|10^3~Integral 2x?|x2+c|2+c|x+c|0|x2+c~x2=49 x?|7|24|49|0|7",
+"S6 Biology":"Protein made?|Ribosome|Golgi|Vacuole|0|Ribosome~Sugar hormone?|Adrenaline|Insulin|Thyroxine|1|Insulin~Crossing over?|Mitosis|Meiosis I|Fission|1|Meiosis~ATP?|Energy currency|Wall|Hormone|0|Energy",
+"S6 Economics":"Demand slopes?|Up|Down|Flat|1|Down~Inflation?|Prices fall|Prices rise|Money rise|1|Rise~Opportunity cost?|Spent|Next best forgone|Total|1|Forgone~Monopoly?|Many|One seller|None|1|One"};
+var paperName="",qi=0,score=0,myans=[];
+function edu(){var h='<div class="in" style="padding-top:80px"><h1>Choose Class + Subject</h1>';for(var k in papers)h+='<button class="ans" onclick="startPaper(\''+k+'\')">'+k+' Paper 1</button>';show(h+"</div>")}
+function startPaper(k){paperName=k;qi=0;score=0;myans=[];showPaper()}
+function showPaper(){var qs=papers[paperName].split("~");
+if(qi>=qs.length){addXP(score*20);var h='<div class="in" style="padding-top:70px"><h1>Paper Finished</h1><div class="gold">'+paperName+" Score "+score+"/"+qs.length+"</div><h2>Marking Guide</h2>";
+for(var i=0;i<qs.length;i++){var q=qs[i].split("|");h+='<div class="gold"><b>Q'+(i+1)+" "+q[0]+"</b><br>Your: "+q[1+myans[i]]+"<br>Correct: <b>"+q[1+ +q[4]]+"</b><br>Guide: "+q[5]+"</div>"}
+show(h+'<button onclick="edu()">Choose Paper</button></div>');return}
+var q=qs[qi].split("|");
+show('<div class="in" style="padding-top:70px"><div class="paper"><h2>BINX '+paperName+' PAPER 1</h2><p style="text-align:center">Question '+(qi+1)+"/"+qs.length+'</p><hr><p><b>'+(qi+1)+".</b> "+q[0]+'</p><button class="ans" onclick="paperAns(0)">A. '+q[1]+'</button><button class="ans" onclick="paperAns(1)">B. '+q[2]+'</button><button class="ans" onclick="paperAns(2)">C. '+q[3]+"</button></div></div>")}
+function paperAns(i){var q=papers[paperName].split("~")[qi].split("|");myans.push(i);if(i==q[4])score++;qi++;showPaper()}
+</script></body></html>

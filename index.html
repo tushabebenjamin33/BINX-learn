@@ -1,21 +1,54 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BINX</title>
-<style>body{font-family:Arial;margin:0;background:#000;color:#fff;padding:20px 15px 90px}h1{color:gold;font-size:54px;margin:0;text-align:center}.sub{text-align:center;color:#ccc}.hero{background:linear-gradient(135deg,#3a2a00,gold);color:#000;padding:22px;border-radius:22px;margin:20px 0}.hero b{font-size:26px}.card{background:#161616;border:1px solid gold;padding:18px;margin:12px 0;border-radius:18px;display:flex;gap:15px;align-items:center}.icon{font-size:42px}.price{color:gold;font-weight:bold}#box{display:none;background:#111;border:1px solid gold;padding:18px;border-radius:18px;line-height:2}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid gold;display:flex;justify-content:space-around;padding:14px;font-size:22px}button{background:gold;border:0;padding:13px 24px;border-radius:30px;font-weight:bold;font-size:16px}input{padding:13px;border-radius:12px;border:1px solid gold;background:#000;color:#fff;width:80%;font-size:17px;text-align:center}</style></head>
-<body><h1>BINX</h1><p class="sub">Black. Gold. Beyond.</p>
-<div class="hero"><b>Start with 5k 🚀</b><br>Learn. Earn. Go Beyond.<br><br><button onclick="show('money')">Start Now</button></div>
-<div class="card" onclick="show('edu')"><div class="icon">🎓</div><div><b>Education</b><br>Maths • English • Science<br><span class="price">FREE</span></div></div>
-<div class="card" onclick="show('money')"><div class="icon">💰</div><div><b>Money Making</b><br>8 ways, step by step<br><span class="price">🔒 5,000 UGX</span></div></div>
-<div class="card" onclick="show('trade')"><div class="icon">📈</div><div><b>Trading</b><br>Charts • Risk • Entries<br><span class="price">🔒 5,000 UGX</span></div></div>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>BINX</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#050505;color:#fff;padding:0 0 90px}
+.top{padding:22px 15px 5px;text-align:center}h1{color:gold;font-size:58px;margin:0;letter-spacing:3px;text-shadow:0 0 25px #aa8800}.sub{color:#ddd;letter-spacing:2px}
+.hero{margin:15px;border-radius:26px;overflow:hidden;position:relative;border:2px solid gold}
+.hero img{width:100%;height:280px;object-fit:cover;display:block;filter:brightness(.65)}
+.hero div{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,#000)}
+.hero b{font-size:34px;color:gold}
+.wrap{padding:0 15px}
+.card{border:1px solid gold;border-radius:24px;overflow:hidden;margin:16px 0;background:#111}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card div{padding:16px}.card b{font-size:24px}.price{color:gold;font-weight:bold;font-size:18px}
+#box{display:none;background:#111;border:1px solid gold;padding:0;border-radius:24px;overflow:hidden;line-height:1.7;font-size:17px;margin:15px}
+#box .in{padding:20px}#box img{width:100%;height:220px;object-fit:cover;display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:2px solid gold;display:flex;justify-content:space-around;padding:15px;font-size:24px;z-index:9}
+button{background:linear-gradient(135deg,#ffdf6b,gold,#b8860b);border:0;padding:14px 24px;border-radius:30px;font-weight:bold;font-size:16px;margin:6px 3px;color:#000}
+input{padding:14px;border-radius:12px;border:1px solid gold;background:#000;color:#fff;width:85%;font-size:17px;text-align:center}
+.lesson{display:flex;gap:12px;align-items:center;background:#1c1c1c;border:1px solid #665500;padding:10px;margin:10px 0;border-radius:16px;font-size:18px}
+.lesson img{width:75px;height:65px;border-radius:12px;object-fit:cover}
+.bar{height:9px;background:#333;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:gold}
+</style></head><body>
+<div class="top"><h1>BINX</h1><div class="sub">BLACK • GOLD • BEYOND</div></div>
+<div class="hero"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1000"><div><b>Start with 5k 🚀</b><br>Learn. Earn. Go Beyond.<br><button onclick="show('money')">Start Now ▶</button></div></div>
+<div class="wrap">
+<div class="card" onclick="show('edu')"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000"><div><b>🎓 Education</b><br>Maths • English • Science<br><span class="price">FREE</span></div></div>
+<div class="card" onclick="show('money')"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000"><div><b>💰 Money Making</b><br>8 full lessons, step by step<br><span class="price">🔒 5,000 UGX</span></div></div>
+<div class="card" onclick="show('trade')"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1000"><div><b>📈 Trading</b><br>Charts • Risk • Entries<br><span class="price">🔒 5,000 UGX</span></div></div>
+</div>
 <div id="box"></div>
-<div class="nav"><span>🏠</span><span>🎓</span><span>💰</span><span>📈</span><span>👤</span></div>
+<div class="nav"><span onclick="scrollTo(0,0)">🏠</span><span onclick="show('edu')">🎓</span><span onclick="show('money')">💰</span><span onclick="show('trade')">📈</span><span>👤</span></div>
 <script>
-let paid=localStorage.getItem('binx')=='yes';
+let paid=localStorage.getItem('binx')=='yes',cur='',step=0;
+const IMG={'Dropshipping':'1566576721346-d4a3b4eaeb55','Affiliate Marketing':'1556740738-b6a63e27c4df','TikTok Money':'1611162617213-7d7a39e9b1d7','Selling Notes':'1456513080510-7bf3a84b82f8','Phone Repair':'1518770660439-4636190af475','Printing Business':'1562564055-71e051d33c19','Farming':'1500937386664-56d1dfef3854','Freelancing':'1499951360447-b19be8fe80f5'};
+const L={
+'Dropshipping':['<b>What is it?</b><br>You sell a product you do not own. Customer pays you, shop sends it, you keep profit.','<b>Step 1: Pick ONE product</b><br>Phone covers, earphones, watches, shoes, beauty.','<b>Step 2: Find supplier</b><br>Shops in town / Kikuubo. Ask wholesale. Earphones 8,000. Take photos.','<b>Step 3: Post it</b><br>WhatsApp Status + TikTok daily. Price 15,000. Pay on delivery.','<b>Step 4: Order</b><br>Buy 8,000, boda delivers, customer pays 15,000. Profit yours.','<b>✅ Task Today</b><br>Pick 1 product, ask 3 shops, post 1 photo.'],
+'Affiliate Marketing':['<b>What is it?</b><br>Promote product with your link. Someone buys, you get commission.','<b>Step 1: Join free</b><br>Jumia affiliate, courses, BINX itself.','<b>Step 2: Your link</b><br>Only your special link pays you.','<b>Step 3: Post value</b><br>Video: 3 cheap phones under 300k, link in bio.','<b>✅ Task</b><br>Join 1 program, post 1 product today.'],
+'TikTok Money':['<b>Truth</b><br>Uganda TikTok money = selling + brands + gifts, not views.','<b>Step 1: One topic</b><br>Comedy, school, money, phone tricks.','<b>Step 2: Post daily</b><br>Hook first 3 seconds: Stop! Do not buy...','<b>Step 3: Sell</b><br>WhatsApp in bio. Sell notes/products.','<b>✅ Task</b><br>Film 1 video, 30 seconds, post today.'],
+'Selling Notes':['<b>What is it?</b><br>Students pay for notes + past papers PDF on WhatsApp.','<b>Step 1: Subject</b><br>S4/S6 Maths, Biology, History, CRE.','<b>Step 2: Make PDF</b><br>Clean notes, scan phone or Google Docs.','<b>Step 3: Price</b><br>2k-5k per subject, package 10k.','<b>✅ Task</b><br>Make 2 sample pages, post today.'],
+'Phone Repair':['<b>Why?</b><br>Screens, batteries, charging ports break daily.','<b>Step 1: Learn free</b><br>YouTube screen replacement + phone model.','<b>Step 2: Tools</b><br>Screwdriver set 15k-25k. Practice dead phones.','<b>Step 3: Jobs</b><br>Friends first, cheap, build trust. Buy screen 35k, charge 55k.','<b>✅ Task</b><br>Watch 3 repair videos today.'],
+'Printing Business':['<b>Sell</b><br>Photocopy, printing, passport photos, CVs. Near school = gold.','<b>Step 1: No shop yet</b><br>Use other printer, bring customers, keep difference.','<b>Step 2: Prices</b><br>Photocopy 100-200, colour 500-1,000, passport 5,000.','<b>✅ Task</b><br>Ask prices at 2 printing shops.'],
+'Farming':['<b>Start small</b><br>Chickens, rabbits, vegetables, mushrooms.','<b>Step 1: Pick one</b><br>Vegetables 30-45 days. Chickens eggs daily.','<b>Step 2: Buyer first</b><br>Hotels, shops, neighbours. Ask before planting.','<b>✅ Task</b><br>Ask price of 10 chicks / seeds today.'],
+'Freelancing':['<b>What is it?</b><br>Online people pay for design, editing, typing.','<b>Step 1: One skill</b><br>Canva design, free on phone, easiest.','<b>Step 2: Samples</b><br>Make 10 posters for fake shops.','<b>Step 3: Clients</b><br>Salons, shops, churches. 5k-15k per poster.','<b>✅ Task</b><br>Make 1 Canva poster today.']};
+function pic(k){return 'https://images.unsplash.com/photo-'+IMG[k]+'?w=1000'}
 function show(x){let b=document.getElementById('box');b.style.display='block';
-if(x=='edu')b.innerHTML='<h3>🎓 Education</h3>📐 Maths Quiz<br>📖 English Quiz<br>🔬 Science Quiz';
-if(x=='money')b.innerHTML=paid?'<h3>💰 Money Making OPEN ✅</h3>1. Dropshipping<br>2. Affiliate Marketing<br>3. TikTok Money<br>4. Selling Notes<br>5. Phone Repair<br>6. Printing<br>7. Farming<br>8. Freelancing':'<h3>💰 Money Making</h3>✅ FREE: Start with 5k, learn one skill, sell to one person.<br>🔒 8 ways locked<br><br><button onclick="pay()">Unlock 5,000</button>';
-if(x=='trade')b.innerHTML='<h3>📈 Trading</h3>✅ FREE: Never trade money you cannot lose.<br>🔒 Full lessons<br><br><button onclick="pay()">Unlock 5,000</button>';
+if(x=='edu')b.innerHTML='<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000"><div class="in"><h3>🎓 Education</h3>📐 Maths Quiz<br>📖 English Quiz<br>🔬 Science Quiz<p>Quizzes next 🔥</p></div>';
+if(x=='trade')b.innerHTML='<img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1000"><div class="in"><h3>📈 Trading</h3>✅ FREE: Never trade money you cannot lose.<br><button onclick="pay()">Unlock 5,000</button></div>';
+if(x=='money'){b.innerHTML=paid?'<div class="in"><h3>💰 Money Making OPEN ✅</h3>'+Object.keys(L).map(k=>`<div class="lesson" onclick="openL('${k}')"><img src="${pic(k)}"><b>${k}</b><span>▶️</span></div>`).join('')+'</div>':'<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000"><div class="in"><h3>💰 Money Making</h3>🔒 8 full lessons<br><button onclick="pay()">Unlock 5,000</button></div>'}
 b.scrollIntoView()}
-function pay(){let b=document.getElementById('box');b.innerHTML='<h3>🔓 Unlock BINX</h3>1. Send <b>5,000 UGX</b> Mobile Money<br>Number: <b>0700 000 000</b> (TEST)<br>2. Send screenshot on WhatsApp<br>3. You get unlock code<br><br><input id="code" placeholder="Enter code"><br><br><button onclick="check()">Open Now</button><p>Test code: BINX5K</p>'}
-function check(){if(document.getElementById('code').value.trim().toUpperCase()=='BINX5K'){localStorage.setItem('binx','yes');paid=true;show('money');alert('Unlocked! Welcome to BINX 🔥')}else alert('Wrong code 😅')}
+function openL(k){cur=k;step=0;draw()}
+function draw(){let b=document.getElementById('box');b.innerHTML=`<img src="${pic(cur)}"><div class="in"><h3>${cur}</h3><div class="bar"><i style="width:${(step+1)/L[cur].length*100}%"></i></div><p>Lesson ${step+1} / ${L[cur].length}</p><p>${L[cur][step]}</p><button onclick="if(step>0){step--;draw()}">⬅ Back</button><button onclick="if(step<L[cur].length-1){step++;draw()}else show('money')">${step==L[cur].length-1?'✅ Finish':'Next ➡'}</button></div>`;b.scrollIntoView()}
+function pay(){document.getElementById('box').innerHTML='<div class="in"><h3>🔓 Unlock BINX</h3>Send <b>5,000 UGX</b><br>Number: <b>0700 000 000</b> TEST<br>Send screenshot WhatsApp, get code<br><br><input id="code" placeholder="Enter code"><br><button onclick="check()">Open Now</button><p>Test: BINX5K</p></div>'}
+function check(){if(document.getElementById('code').value.trim().toUpperCase()=='BINX5K'){localStorage.setItem('binx','yes');paid=true;show('money')}else alert('Wrong code 😅')}
 </script></body></html>

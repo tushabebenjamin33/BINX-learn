@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BINX</title>
-<style>body{font-family:Arial;margin:0;background:#000;color:#fff;padding:20px 15px 90px}h1{color:gold;font-size:54px;margin:0;text-align:center;animation:p 1.5s infinite alternate}@keyframes p{from{text-shadow:0 0 5px gold}to{text-shadow:0 0 25px gold}}.sub{text-align:center;color:#ccc}.hero{background:linear-gradient(135deg,#3a2a00,gold);color:#000;padding:22px;border-radius:22px;margin:20px 0}.hero b{font-size:26px}.card{background:#161616;border:1px solid gold;padding:18px;margin:12px 0;border-radius:18px;display:flex;gap:15px;align-items:center}.icon{font-size:42px}.price{color:gold;font-weight:bold}#box{display:none;background:#111;border:1px solid gold;padding:18px;border-radius:18px;line-height:2}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid gold;display:flex;justify-content:space-around;padding:14px;font-size:22px}button{background:gold;border:0;padding:13px 24px;border-radius:30px;font-weight:bold;font-size:16px}</style></head>
+<style>body{font-family:Arial;margin:0;background:#000;color:#fff;padding:20px 15px 90px}h1{color:gold;font-size:54px;margin:0;text-align:center}.sub{text-align:center;color:#ccc}.hero{background:linear-gradient(135deg,#3a2a00,gold);color:#000;padding:22px;border-radius:22px;margin:20px 0}.hero b{font-size:26px}.card{background:#161616;border:1px solid gold;padding:18px;margin:12px 0;border-radius:18px;display:flex;gap:15px;align-items:center}.icon{font-size:42px}.price{color:gold;font-weight:bold}#box{display:none;background:#111;border:1px solid gold;padding:18px;border-radius:18px;line-height:2}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid gold;display:flex;justify-content:space-around;padding:14px;font-size:22px}button{background:gold;border:0;padding:13px 24px;border-radius:30px;font-weight:bold;font-size:16px}input{padding:13px;border-radius:12px;border:1px solid gold;background:#000;color:#fff;width:80%;font-size:17px;text-align:center}</style></head>
 <body><h1>BINX</h1><p class="sub">Black. Gold. Beyond.</p>
 <div class="hero"><b>Start with 5k 🚀</b><br>Learn. Earn. Go Beyond.<br><br><button onclick="show('money')">Start Now</button></div>
 <div class="card" onclick="show('edu')"><div class="icon">🎓</div><div><b>Education</b><br>Maths • English • Science<br><span class="price">FREE</span></div></div>
@@ -9,8 +9,13 @@
 <div class="card" onclick="show('trade')"><div class="icon">📈</div><div><b>Trading</b><br>Charts • Risk • Entries<br><span class="price">🔒 5,000 UGX</span></div></div>
 <div id="box"></div>
 <div class="nav"><span>🏠</span><span>🎓</span><span>💰</span><span>📈</span><span>👤</span></div>
-<script>function show(x){let b=document.getElementById('box');b.style.display='block';
+<script>
+let paid=localStorage.getItem('binx')=='yes';
+function show(x){let b=document.getElementById('box');b.style.display='block';
 if(x=='edu')b.innerHTML='<h3>🎓 Education</h3>📐 Maths Quiz<br>📖 English Quiz<br>🔬 Science Quiz';
-if(x=='money')b.innerHTML='<h3>💰 Money Making</h3>✅ FREE: Start with 5k, learn one skill, sell to one person.<br>🔒 Dropshipping<br>🔒 Affiliate Marketing<br>🔒 TikTok Money<br>🔒 +5 more ways<br><br><button>Unlock 5,000</button>';
-if(x=='trade')b.innerHTML='<h3>📈 Trading</h3>✅ FREE: Never trade money you cannot lose.<br>🔒 Read charts<br>🔒 Entry points<br>🔒 Risk plan<br><br><button>Unlock 5,000</button>';
-b.scrollIntoView()}</script></body></html>
+if(x=='money')b.innerHTML=paid?'<h3>💰 Money Making OPEN ✅</h3>1. Dropshipping<br>2. Affiliate Marketing<br>3. TikTok Money<br>4. Selling Notes<br>5. Phone Repair<br>6. Printing<br>7. Farming<br>8. Freelancing':'<h3>💰 Money Making</h3>✅ FREE: Start with 5k, learn one skill, sell to one person.<br>🔒 8 ways locked<br><br><button onclick="pay()">Unlock 5,000</button>';
+if(x=='trade')b.innerHTML='<h3>📈 Trading</h3>✅ FREE: Never trade money you cannot lose.<br>🔒 Full lessons<br><br><button onclick="pay()">Unlock 5,000</button>';
+b.scrollIntoView()}
+function pay(){let b=document.getElementById('box');b.innerHTML='<h3>🔓 Unlock BINX</h3>1. Send <b>5,000 UGX</b> Mobile Money<br>Number: <b>0700 000 000</b> (TEST)<br>2. Send screenshot on WhatsApp<br>3. You get unlock code<br><br><input id="code" placeholder="Enter code"><br><br><button onclick="check()">Open Now</button><p>Test code: BINX5K</p>'}
+function check(){if(document.getElementById('code').value.trim().toUpperCase()=='BINX5K'){localStorage.setItem('binx','yes');paid=true;show('money');alert('Unlocked! Welcome to BINX 🔥')}else alert('Wrong code 😅')}
+</script></body></html>

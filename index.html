@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BINX Learn</title>
-<style>body{font-family:Arial;margin:0;background:#0f172a;color:white;text-align:center;padding:40px 20px}h1{font-size:48px;margin:10px}.card{background:#1e293b;padding:20px;margin:15px auto;max-width:400px;border-radius:16px}button{background:#22c55e;border:0;padding:15px 30px;border-radius:30px;font-size:18px;font-weight:bold}</style></head>
-<body><h1>🎓 BINX Learn</h1><p>Learn smarter, anywhere.</p>
-<div class="card">📚 Lessons &amp; Notes</div>
-<div class="card">📝 Quizzes &amp; Revision</div>
-<div class="card">🏆 Track Your Progress</div>
-<p><button onclick="alert('Welcome to BINX Learn!')">Start Learning</button></p>
-<p>Made by Tushabe Benjamin</p></body></html>
+<title>BINX</title>
+<style>body{font-family:Arial;margin:0;background:#000;color:#fff;text-align:center;padding:25px 15px}h1{color:gold;font-size:52px;margin:5px}.card{background:#1a1a1a;border:1px solid gold;padding:18px;margin:12px auto;max-width:420px;border-radius:16px;cursor:pointer}button{background:gold;border:0;padding:14px 25px;border-radius:30px;font-size:17px;font-weight:bold}#box{display:none;background:#111;border:1px solid #444;padding:18px;margin:15px auto;max-width:420px;border-radius:16px;text-align:left;line-height:1.8}</style></head>
+<body><h1>BINX</h1><p>Black. Gold. Beyond.</p>
+<div class="card" onclick="show('edu')">🎓 <b>Education</b><br>FREE</div>
+<div class="card" onclick="show('money')">💰 <b>Money Making</b><br>🔒 5,000 UGX</div>
+<div class="card" onclick="show('trade')">📈 <b>Trading</b><br>🔒 5,000 UGX</div>
+<div id="box"></div><p>No Ads. Just BINX.</p>
+<script>
+function show(x){let b=document.getElementById('box');b.style.display='block';
+if(x=='edu')b.innerHTML='<h3>🎓 Education FREE</h3>📚 Maths<br>📚 English<br>📚 Science<br>📝 Quizzes coming';
+if(x=='money')b.innerHTML='<h3>💰 Money Making 🔒</h3>✅ Lesson 1 FREE: Start with 5k, learn one skill, sell to one person.<br><br>🔒 Full steps locked<br>Unlock: 5,000 UGX<br><br><button>Unlock Now</button>';
+if(x=='trade')b.innerHTML='<h3>📈 Trading 🔒</h3>✅ Lesson 1 FREE: Never trade money you cannot lose.<br><br>🔒 Full steps locked<br>Unlock: 5,000 UGX<br><br><button>Unlock Now</button>';
+b.scrollIntoView()}
+</script></body></html>

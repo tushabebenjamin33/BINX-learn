@@ -151,3 +151,243 @@ fun picture(item:Item):String = when(item.title) {
  "Reading the Trend" -> "📈 ↗️ ↘️ ➡️ 🎯"
  "Strategies" -> "🎯 🧱 💥 📈 💰"
  "Risk Management" -> "🛡️ 💰 ⚠️
+  "Entries and Exits" -> "🚪 📈 🎯 🚪 💰"
+ "Support and Resistance" -> "🧱 📉 ⬆️ 📈 ⬇️"
+ "Primary 7" -> "🎓 📚 ✏️ 📝 🏆"
+ "Secondary 4" -> "🔬 📚 🧪 📝 🏆"
+ else -> "📖 🎓 📝 🏆 🌟"
+}
+
+@Composable
+fun HomeScreen(percent:Int,moneyGo:()->Unit,tradingGo:()->Unit,learnGo:()->Unit,open:(Item)->Unit,payment:()->Unit) {
+ var query by remember{mutableStateOf("")}
+ val results = if(query.isBlank()) emptyList() else (money+trading+education).filter{it.title.contains(query,true)||it.sub.contains(query,true)}
+ LazyColumn {
+  item{ TitleBlock("BINX • LEARN","Learn. Earn.\nGrow.","Real money skills and school, step by step. Scroll down 👇 Works offline.") }
+  item{ OutlinedTextField(query,{query=it},label={Text("🔍 Search lessons")},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),colors=OutlinedTextFieldDefaults.colors(focusedTextColor=Cream,unfocusedTextColor=Cream,focusedBorderColor=Gold,unfocusedBorderColor=Gold)) }
+  itemsIndexed(results){_,item-> GoldCard(onClick={open(item)}){ Text(item.icon+"  "+item.title,color=Cream,fontSize=20.sp,fontWeight=FontWeight.Bold) } }
+  item{
+   Row(Modifier.horizontalScroll(rememberScrollState()).padding(16.dp)) {
+    listOf("💰 Money" to moneyGo,"📈 Trading" to tradingGo,"🎓 School" to learnGo,"🔓 Unlock" to payment).forEach{(label,go)->
+     Text(label,color=LightGold,modifier=Modifier.padding(end=8.dp).border(1.dp,Gold,RoundedCornerShape(20.dp)).clickable{go()}.padding(horizontal=14.dp,vertical=8.dp))
+    }
+   }
+   GoldCard{
+    Text("Your Progress  $percent%",color=Cream,fontSize=20.sp,fontWeight=FontWeight.Bold)
+    LinearProgressIndicator(progress={percent/100f},color=Gold,trackColor=Color.DarkGray,modifier=Modifier.fillMaxWidth().padding(top=10.dp))
+   }
+  }
+  item{ GoldCard(onClick=moneyGo){
+   Text("💰  Money Making Ways",color=Cream,fontSize=24.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Bold)
+   Text("📦 🎵 🔗 💻 ▶️ 📚\nDropshipping, TikTok, freelancing and 9 more ways.",color=Grey)
+   Text("START →",color=Gold,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=10.dp))
+  }}
+  item{ GoldCard(onClick=tradingGo){
+   Text("📈  Trading",color=Cream,fontSize=24.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Bold)
+   Text("🕯️ 📈 🎯 🛡️ 🧱\nCandles, trend, strategies and risk.",color=Grey)
+  }}
+  item{ GoldCard(onClick=learnGo){
+   Text("🎓  Education P7 - S6",color=Cream,fontSize=24.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Bold)
+   Text("🎓 🔬 📖\nPLE, UCE and UACE exam preparation.",color=Grey)
+  }}
+  item{ About() }
+ }
+}
+
+@Composable
+fun ListScreen(title:String,sub:String,tag:String,items:List<Item>,open:(Item)->Unit) {
+ var query by remember{mutableStateOf("")}
+ val shown = items.filter{it.title.contains(query,true)||it.sub.contains(query,true)}
+ LazyColumn {
+  item{ TitleBlock(tag,title,sub) }
+  item{ OutlinedTextField(query,{query=it},label={Text("🔍 Search")},modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=6.dp),colors=OutlinedTextFieldDefaults.colors(focusedTextColor=Cream,unfocusedTextColor=Cream,focusedBorderColor=Gold,unfocusedBorderColor=Gold)) }
+  itemsIndexed(shown){index,item->
+   GoldCard(onClick={open(item)}){
+    Text(picture(item),fontSize=22.sp,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth().padding(bottom=10.dp))
+    Row(verticalAlignment=Alignment.CenterVertically){
+     Text(item.icon,fontSize=34.sp)
+     Column(Modifier.weight(1f).padding(horizontal=12.dp)){
+      Text(item.title,color=Cream,fontSize=22.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Bold)
+      Text(item.sub,color=Grey,fontSize=14.sp)
+      if(index==0) Text("START →",color=Gold,fontWeight=FontWeight.Bold)
+     }
+     Text("🔓  ›",color=Gold,fontSize=20.sp)
+    }
+   }
+  }
+  item{ About() }
+ }
+}
+@Composable
+fun Detail(item:Item,done:Set<String>,onBack:()->Unit,onDone:(String)->Unit) {
+ var openStep by remember(item.title){mutableStateOf(0)}
+ var answer by remember(item.title){mutableStateOf("")}
+ val finished = item.steps.count{"${item.title}-$it" in done}
+ val percent = finished*100/item.steps.size
+ LazyColumn {
+  item{
+   Text("‹ Back",color=Gold,modifier=Modifier.padding(16.dp).clickable{onBack()})
+   TitleBlock("BINX • ${item.title.uppercase()}",item.title,item.sub+" Scroll down 👇 Tap each step.")
+   GoldCard{
+    Text(picture(item),fontSize=36.sp,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth().padding(vertical=14.dp))
+    Text("👆 This picture shows the journey, left to right, until money / success.",color=Grey,textAlign=TextAlign.Center,modifier=Modifier.fillMaxWidth())
+    Spacer(Modifier.height(12.dp))
+    Text(item.icon+"  START →",color=LightGold,fontSize=26.sp,fontWeight=FontWeight.Bold)
+    Text("${item.steps.size} Steps • $finished done • $percent%",color=Grey)
+    LinearProgressIndicator(progress={percent/100f},color=Gold,trackColor=Color.DarkGray,modifier=Modifier.fillMaxWidth().padding(top=10.dp))
+   }
+   GoldCard{
+    Text("🤔 What is ${item.title}?",color=LightGold,fontSize=22.sp,fontWeight=FontWeight.Bold)
+    Text(whatIs(item),color=Cream,modifier=Modifier.padding(top=8.dp),lineHeight=24.sp)
+   }
+  }
+  itemsIndexed(item.steps){index,step->
+   val key="${item.title}-$step"
+   Column(horizontalAlignment=Alignment.CenterHorizontally){
+    GoldCard(onClick={openStep=index}){
+     Row(verticalAlignment=Alignment.CenterVertically){
+      Box(Modifier.size(36.dp).clip(CircleShape).background(if(key in done)Gold else Color.Transparent).border(1.dp,Gold,CircleShape),contentAlignment=Alignment.Center){
+       Text(if(key in done)"✓" else "${index+1}",color=if(key in done)Black else LightGold,fontWeight=FontWeight.Bold)
+      }
+      Text(step,color=Cream,fontSize=19.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f).padding(horizontal=12.dp))
+      Text(if(openStep==index)"⌃" else "›",color=Gold,fontSize=24.sp)
+     }
+     if(openStep==index){
+      Spacer(Modifier.height(14.dp))
+      Text("1️⃣ What is this step?",color=LightGold,fontSize=20.sp,fontWeight=FontWeight.Bold)
+      Text("This means: $step. Do not rush. Finish this one before next step.",color=Cream,modifier=Modifier.padding(top=6.dp),lineHeight=23.sp)
+      Spacer(Modifier.height(12.dp))
+      Text("2️⃣ How to do it, slowly",color=LightGold,fontSize=20.sp,fontWeight=FontWeight.Bold)
+      howTo(item.title,step).forEachIndexed{i,line->
+       Text("${i+1}. $line",color=Grey,modifier=Modifier.padding(top=7.dp),lineHeight=23.sp)
+      }
+      Spacer(Modifier.height(12.dp))
+      Text("3️⃣ Example",color=LightGold,fontSize=20.sp,fontWeight=FontWeight.Bold)
+      Text(example(item,step),color=Cream,modifier=Modifier.padding(top=6.dp),lineHeight=23.sp)
+      Spacer(Modifier.height(12.dp))
+      Text("❌ Mistake to avoid",color=Color(0xFFFF9A8A),fontSize=20.sp,fontWeight=FontWeight.Bold)
+      Text("Do not skip this step, do not spend big money first, and do not copy people blindly. Test small first.",color=Grey,modifier=Modifier.padding(top=6.dp),lineHeight=23.sp)
+      Text("🎯 Tip: Do this step today for 30 minutes, do not just read it.",color=Gold,modifier=Modifier.padding(top=12.dp))
+      Button(onClick={onDone(key)},colors=ButtonDefaults.buttonColors(containerColor=Gold),modifier=Modifier.padding(top=12.dp)){
+       Text(if(key in done)"Done ✓" else "Tick Done +10 XP",color=Black,fontWeight=FontWeight.Bold)
+      }
+     }
+    }
+    if(index<item.steps.lastIndex) Text("↓",color=Gold,fontSize=22.sp)
+   }
+  }
+  item{
+   GoldCard{
+    Text("🧠 Quick Quiz",color=LightGold,fontSize=22.sp,fontWeight=FontWeight.Bold)
+    Text("What is the best first move in ${item.title}?",color=Cream,modifier=Modifier.padding(vertical=8.dp))
+    listOf("Start small and practice","Wait forever","Spend all money first").forEach{option->
+     Text((if(answer==option)"● " else "○ ")+option,color=if(answer==option)Gold else Grey,modifier=Modifier.fillMaxWidth().clickable{answer=option}.padding(vertical=8.dp))
+    }
+    if(answer.isNotEmpty()) Text(if(answer.startsWith("Start"))"✅ Correct!" else "❌ Try again: start small.",color=LightGold)
+   }
+   About()
+  }
+ }
+}
+
+fun whatIs(item:Item):String =
+ "${item.sub} In simple words, you learn it step by step below. Scroll down 👇, tap Step 1, read slowly, do it, tick Done, then go Step 2. No need to know everything today."
+
+fun example(item:Item,step:String):String = when {
+ step.contains("best product") -> "Example: You see a mini blender video, 500k views, comments: 'price?' 'where to buy?' That is a good product sign."
+ step.contains("supplier") -> "Example: Same blender on AliExpress is UGX 25,000. You sell at UGX 45,000. Difference is your profit before delivery."
+ step.contains("resistance",true) -> "Example: Price touched 100 three times and fell. Later strong candle closes at 105 above line. That is breakout."
+ item.title.contains("Primary")||item.title.contains("Secondary") -> "Example: Read topic 25 minutes, close book, write what you remember, then do 5 past paper questions."
+ else -> "Example: A beginner in Uganda starts with phone only, does '$step' today small, posts result, improves tomorrow. Small daily work beats waiting."
+}
+
+fun howTo(topic:String,step:String):List<String>{
+ if(step.contains("best product")) return listOf("Open TikTok on your phone","Search #tiktokmademebuyit","Watch videos with many views","Read comments, people asking price = they want to buy","Save 5 products","Pick 1 small, light product that solves a problem")
+ if(step.contains("supplier")) return listOf("Open AliExpress app or website","Search the product name","Choose supplier with many orders and 4.5+ stars","Check price and shipping time to Uganda","Message supplier: 'Is this available?'","Do not pay big money before first customer")
+ if(step.contains("resistance",true)) return listOf("Open chart","Find price level where price fell many times","Draw horizontal line there, that is resistance","Wait for strong candle to close above line","Enter on retest of line","Put stop loss below line")
+ if(step.contains("Green candle")) return listOf("Open any trading chart","Green candle means price went up","Bottom of body = open price","Top of body = close price","Big green body = buyers are strong")
+ if(step.contains("Red candle")) return listOf("Red candle means price went down","Top of body = open price","Bottom of body = close price","Big red body = sellers are strong","Do not buy blindly in strong red move")
+ return listOf("Prepare phone / book, sit in quiet place","Start very small: $step","Look at example above and copy the method, not the person","Do it for 30 minutes today","Write what worked and what failed","Tomorrow repeat and improve a little")
+}
+@Composable
+fun Profile(name:String,change:(String)->Unit,unlocked:Boolean,percent:Int,doneCount:Int,back:()->Unit,payment:()->Unit){
+ LazyColumn{ item{
+  Text("‹ Back",color=Gold,modifier=Modifier.padding(16.dp).clickable{back()})
+  TitleBlock("PROFILE","My Profile","Your progress and unlock status. Scroll down 👇")
+  GoldCard{
+   Text("😀",fontSize=48.sp)
+   OutlinedTextField(name,change,label={Text("Your name")},modifier=Modifier.fillMaxWidth(),colors=OutlinedTextFieldDefaults.colors(focusedTextColor=Cream,unfocusedTextColor=Cream,focusedBorderColor=Gold,unfocusedBorderColor=Gold))
+   Text(if(unlocked)"🔓 UNLOCKED" else "🔒 LOCKED",color=Gold,fontSize=20.sp,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=14.dp))
+   Text("Progress: $percent% • $doneCount lessons done",color=Grey)
+   LinearProgressIndicator(progress={percent/100f},color=Gold,trackColor=Color.DarkGray,modifier=Modifier.fillMaxWidth().padding(top=10.dp))
+   if(!unlocked) Button(onClick=payment,colors=ButtonDefaults.buttonColors(containerColor=Gold),modifier=Modifier.padding(top=14.dp)){
+    Text("Unlock BINX-learn",color=Black,fontWeight=FontWeight.Bold)
+   }
+  }
+  About()
+ }}
+}
+
+@Composable
+fun Payment(back:()->Unit,paid:()->Unit){
+ val context=LocalContext.current
+ var code by remember{mutableStateOf("")}
+ var error by remember{mutableStateOf("")}
+ LazyColumn{ item{
+  Text("‹ Back",color=Gold,modifier=Modifier.padding(16.dp).clickable{back()})
+  TitleBlock("UNLOCK","Unlock All","Money, Trading and Education, full access. Scroll down 👇")
+  GoldCard{
+   Text("UGX 10,000",color=LightGold,fontSize=36.sp,fontWeight=FontWeight.Bold)
+   Text("Send Mobile Money to:",color=Cream,modifier=Modifier.padding(top=12.dp))
+   Text("0758031419",color=LightGold,fontSize=28.sp,fontWeight=FontWeight.Bold)
+   Text("Name: Batondana John",color=Cream,fontSize=20.sp,fontWeight=FontWeight.Bold)
+   Text("1. Send money\n2. Screenshot payment\n3. Send screenshot on WhatsApp\n4. Get unlock code",color=Grey,modifier=Modifier.padding(top=10.dp))
+   Button(onClick={
+    val msg=Uri.encode("Hello, I paid UGX 10,000 for BINX-learn to Batondana John 0758031419. Here is my screenshot, send me unlock code.")
+    context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://wa.me/256758031419?text=$msg")))
+   },colors=ButtonDefaults.buttonColors(containerColor=Gold),modifier=Modifier.padding(top=16.dp)){
+    Text("💬 WhatsApp 0758031419",color=Black,fontWeight=FontWeight.Bold)
+   }
+   Spacer(Modifier.height(18.dp))
+   Text("Already paid? Enter your code:",color=Cream,fontWeight=FontWeight.Bold)
+   OutlinedTextField(code,{code=it},label={Text("Unlock code")},modifier=Modifier.fillMaxWidth().padding(top=8.dp),colors=OutlinedTextFieldDefaults.colors(focusedTextColor=Cream,unfocusedTextColor=Cream,focusedBorderColor=Gold,unfocusedBorderColor=Gold))
+   if(error.isNotEmpty()) Text(error,color=Color.Red,modifier=Modifier.padding(top=6.dp))
+   Button(onClick={
+    if(code.trim().uppercase()=="BINX2026") paid() else error="❌ Wrong code. Pay first, get code on WhatsApp."
+   },colors=ButtonDefaults.buttonColors(containerColor=Gold),modifier=Modifier.padding(top=12.dp)){
+    Text("🔓 Unlock with Code",color=Black,fontWeight=FontWeight.Bold)
+   }
+  }
+ }}
+}
+
+@Composable
+fun About(){
+ val context=LocalContext.current
+ GoldCard{
+  Text("🎓 About this app",color=LightGold,fontSize=20.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Bold)
+  Text("BINX-learn helps you learn real money skills, step by step, anywhere, at your pace. Lessons work offline, no data needed.",color=Grey)
+  Button(onClick={
+   val intent=Intent(Intent.ACTION_SEND).apply{
+    type="text/plain"
+    putExtra(Intent.EXTRA_TEXT,"Download BINX-learn 🔥 Learn money, trading and school step by step. WhatsApp 0758031419")
+   }
+   context.startActivity(Intent.createChooser(intent,"Share BINX"))
+  },colors=ButtonDefaults.buttonColors(containerColor=Gold),modifier=Modifier.padding(top=12.dp)){
+   Text("↗ Share BINX with friend",color=Black,fontWeight=FontWeight.Bold)
+  }
+ }
+ Spacer(Modifier.height(16.dp))
+}
+
+@Composable
+fun BottomBar(tab:String,select:(String)->Unit){
+ Row(Modifier.fillMaxWidth().background(Color(0xFF0B0906)).padding(vertical=10.dp),horizontalArrangement=Arrangement.SpaceAround){
+  listOf("Home" to "⌂","Learn" to "📖","Trading" to "📈","Money" to "🪙").forEach{(name,icon)->
+   Column(horizontalAlignment=Alignment.CenterHorizontally,modifier=Modifier.clip(RoundedCornerShape(12.dp)).background(if(tab==name)CardBg else Color.Transparent).border(if(tab==name)1.dp else 0.dp,Gold,RoundedCornerShape(12.dp)).clickable{select(name)}.padding(horizontal=14.dp,vertical=6.dp)){
+    Text(icon,fontSize=20.sp)
+    Text(name,color=if(tab==name)LightGold else Grey,fontSize=13.sp)
+   }
+  }
+ }
+}

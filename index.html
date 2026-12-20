@@ -27,8 +27,16 @@ body{background:#0d0a05;color:#fff;font-family:Georgia,serif;margin:0;padding:16
 .card{background:#171208;border:1px solid #8a6a2f;border-radius:24px;padding:24px;margin:16px 0;cursor:pointer}
 .card h3{font-size:36px;margin:0 0 10px}
 .card p{font-family:Arial;font-size:19px}
-#lesson{display:none;background:#171208;border:1px solid gold;border-radius:24px;padding:22px;line-height:1.7;font-family:Arial}
+#lesson{display:none;background:#171208;border:1px solid gold;border-radius:24px;padding:22px;line-height:1.6;font-family:Arial;font-size:17px}
+.step{display:flex;gap:14px;margin:18px 0;align-items:flex-start}
+.step img{width:38%;height:150px;object-fit:cover;border-radius:14px;flex-shrink:0}
+.step div{flex:1}
+.step b{color:#f5c86b;font-size:19px}
 .back{background:#f0cd8a;border:0;border-radius:25px;padding:12px 24px;font-weight:bold}
+.strat{border:1px solid #8a6a2f;border-radius:18px;overflow:hidden;margin:14px 0;cursor:pointer;background:#0d0a05}
+.strat img{width:100%;height:160px;object-fit:cover;display:block}
+.strat div{padding:15px}
+.strat b{font-size:22px;color:#f5c86b}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#120e07;border-top:1px solid #55431f;display:flex;justify-content:space-around;padding:10px 0 14px;font-family:Arial;font-size:14px;text-align:center;z-index:5}
 .nav div{cursor:pointer}.nav span{display:block;font-size:25px;color:#f5c86b}
 .box{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);padding:22px;z-index:9;font-family:Arial}
@@ -39,123 +47,37 @@ input{width:92%;padding:15px;margin:8px 0;border-radius:10px;border:0;font-size:
 </style>
 </head>
 <body>
-
-<div class="top">
-<div class="logo">BINX</div>
-<div class="pill">NO ADS</div>
-<div class="pill xp">XP 270</div>
-</div>
-
+<div class="top"><div class="logo">BINX</div><div class="pill">NO ADS</div><div class="pill xp">XP 270</div></div>
 <div class="welcome">Welcome,</div>
-<div class="name" id="userName">Tushabe<br>Benjamin</div>
-
-<div class="hero">
-<h2>Start with 5K</h2>
-<p>8 Secret Ways + Trading</p>
-<button class="resume" onclick="goWays()">Resume</button>
-</div>
-
+<div class="name" id="userName">Welcome</div>
+<div class="hero"><h2>Start with 5K</h2><p>8 Secret Ways + Trading</p><button class="resume" onclick="goWays()">Resume</button></div>
 <div id="unlockall" onclick="pay()"><b>🔒 Unlock ALL 5,000</b><br>Airtel 0758 031 419 Batondana John</div>
 <div id="openMsg">🔓 Premium Unlocked</div>
-
 <h2 class="title" id="ways">8 Secret Ways</h2>
 <div class="row" id="row"></div>
 
-<div class="card" onclick="openLesson('Education FREE','<b>P7:</b> English, Maths, Science, SST past papers.<br><br><b>S4:</b> Biology, Chemistry, Physics, Maths.<br><br><b>S6:</b> Revision guides + past papers.')>
-<h3>🎓 Education FREE</h3>
-<p>P7 S4 S6 Past Papers + Guide</p>
-<span class="btn">Choose Class</span>
+<div class="card" onclick="openEdu()">
+<h3>🎓 Education FREE</h3><p>P7 S4 S6 Past Papers + Guide</p><span class="btn">Choose Class</span>
 </div>
-
 <div class="card" onclick="openTrading()">
-<h3>📈 Trading Full</h3>
-<p>Strategies + Analysis</p>
-<span class="btn" id="tradeBtn">🔒 Open Trading</span>
+<h3>📈 Trading Full</h3><p>Strategies + Analysis</p><span class="btn" id="tradeBtn">🔒 Open Trading</span>
 </div>
-
 <div id="lesson"></div>
 
-<div class="box" id="box">
-<div class="panel">
+<div class="box" id="box"><div class="panel">
 <span class="x" onclick="closeBox()">✕</span>
 <h2>🔒 Unlock ALL 5,000</h2>
-<p>Airtel 0758 031 419<br>Tushabe Benjamin</p>
+<p>Airtel 0758 031 419<br>Batondana John</p>
 <p>After paying, enter phone and code.</p>
 <input id="phone" placeholder="Phone number">
-<input id="code" placeholder="Code">
-<br><br>
+<input id="code" placeholder="Code"><br><br>
 <button class="openbtn" onclick="check()">Open All</button>
 <p id="msg"></p>
-</div>
-</div>
+</div></div>
 
 <div class="nav">
 <div onclick="window.scrollTo(0,0)"><span>⌂</span>Home</div>
 <div onclick="goWays()"><span>$</span>Earn</div>
 <div onclick="goWays()"><span>◎</span>Explore</div>
 <div onclick="goWays()"><span>📖</span>Library</div>
-<div onclick="pay()"><span>👤</span>Profile</div>
-</div>
-
-<script>
-let paid = localStorage.getItem("binxPaid") === "yes";
-
-let ways=[
-["Dropshipping","https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800","Lesson 1: Choose one product people need.<br><br>Lesson 2: Post it on WhatsApp and TikTok.<br><br>Lesson 3: Take order, then buy from supplier."],
-["Affiliate","https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800","Lesson 1: Join affiliate program.<br><br>Lesson 2: Share your link.<br><br>Lesson 3: Earn commission per sale."],
-["Selling Notes","https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800","Lesson 1: Make clean class notes.<br><br>Lesson 2: Turn them into PDF.<br><br>Lesson 3: Sell to students."],
-["TikTok Money","https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800","Lesson 1: Post short videos daily.<br><br>Lesson 2: Promote products.<br><br>Lesson 3: Grow followers, then earn."],
-["Phone Repair","https://images.unsplash.com/photo-1518770660439-4636190af475?w=800","Lesson 1: Learn phone parts.<br><br>Lesson 2: Practice screen changing.<br><br>Lesson 3: Start with small repairs."],
-["AI Tools","https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800","Lesson 1: Use AI to design posters.<br><br>Lesson 2: Write adverts with AI.<br><br>Lesson 3: Sell service to businesses."],
-["Business","https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800","Lesson 1: Find a problem.<br><br>Lesson 2: Offer simple solution.<br><br>Lesson 3: Get first customer."],
-["Crypto","https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=800","Lesson 1: Never share seed phrase.<br><br>Lesson 2: Start small.<br><br>Lesson 3: Understand before buying."]
-];
-
-function show(){
-document.getElementById("unlockall").style.display = paid ? "none" : "block";
-document.getElementById("openMsg").style.display = paid ? "block" : "none";
-document.getElementById("tradeBtn").innerHTML = paid ? "🔓 Open Trading" : "🔒 Open Trading";
-let h="";
-ways.forEach(function(w,i){
-h += '<div class="mini" onclick="openWay('+i+')"><img src="'+w[1]+'"><div>'+w[0]+'<br><span class="btn">'+(paid?"🔓 Open":"🔒 Open")+'</span></div></div>';
-});
-document.getElementById("row").innerHTML=h;
-}
-function openWay(i){
-if(!paid){pay();return;}
-openLesson("🔓 "+ways[i][0],ways[i][2]);
-}
-function openTrading(){
-if(!paid){pay();return;}
-openLesson("🔓 Trading Full","Lesson 1: Protect capital first.<br><br>Lesson 2: Never risk all money on one trade.<br><br>Lesson 3: Wait for clear setup.<br><br>Lesson 4: Analyse before entering.");
-}
-function openLesson(t,b){
-let l=document.getElementById("lesson");
-l.style.display="block";
-l.innerHTML='<button class="back" onclick="closeLesson()">← Back</button><h2>'+t+'</h2><p>'+b+'</p>';
-l.scrollIntoView();
-}
-function closeLesson(){document.getElementById("lesson").style.display="none";}
-function goWays(){document.getElementById("ways").scrollIntoView();}
-function pay(){if(paid){alert("🔓 Premium Unlocked");return;}document.getElementById("box").style.display="block";}
-function closeBox(){document.getElementById("box").style.display="none";}
-function check(){
-let phone=document.getElementById("phone").value.trim();
-let code=document.getElementById("code").value.trim();
-let codes=["8270","1860","6390","6191","6734","7265","1466","5426","6578","9322"];
-if(!phone){document.getElementById("msg").innerHTML="Type phone number";return;}
-if(codes.includes(code)){
-paid=true;
-localStorage.setItem("binxPaid","yes");
-closeBox();show();
-alert("🔓 Premium Unlocked");
-}else{
-document.getElementById("msg").innerHTML="❌ Wrong code";
-}
-}
-function loadName(){let n=localStorage.getItem("binxName");if(!n){n=prompt("Type your name");if(n)localStorage.setItem("binxName",n);}document.getElementById("userName").innerHTML=n||"Welcome";}
-function changeName(){let n=prompt("Type your name");if(n){localStorage.setItem("binxName",n);loadName();}}
-loadName();show();
-</script>
-</body>
-</html>
+<div onclick="changeName()"><span>👤</span>Profile</div>

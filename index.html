@@ -4,114 +4,155 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BINX</title>
 <style>
-body{background:#000;color:#fff;font-family:Arial;margin:0;padding:18px}
-h1{color:gold;text-align:center;font-size:52px;margin:10px 0 0;letter-spacing:4px}
-.tag{text-align:center;color:#ddd;margin-bottom:18px}
-.big{background:linear-gradient(gold,#b8860b);color:#000;text-align:center;padding:17px;border-radius:14px;font-weight:bold;font-size:20px;cursor:pointer}
-#openMsg{display:none;background:#161616;border:1px solid gold;color:gold;text-align:center;padding:15px;border-radius:14px;font-weight:bold}
-h2{color:gold;margin:24px 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{border:1px solid #444;border-radius:16px;overflow:hidden;cursor:pointer;background:#111}
-.pic{height:105px;display:flex;align-items:center;justify-content:center;font-size:58px}
-.info{padding:11px}
-.info b{font-size:18px}
-.free{color:#00e676;font-size:12px;font-weight:bold}
-.prem{color:gold;font-size:12px;font-weight:bold}
-.lock{float:right}
-#lesson{display:none;background:#111;border:1px solid gold;border-radius:16px;padding:18px;margin-top:18px;line-height:1.6}
-.back{background:gold;border:0;padding:11px 18px;border-radius:9px;font-weight:bold}
-.box{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);padding:22px;z-index:9}
-.panel{background:#111;border:1px solid gold;border-radius:16px;padding:20px;margin-top:65px;text-align:center}
-input{width:88%;padding:14px;margin:7px 0;border-radius:9px;border:0;font-size:17px}
-.open{background:gold;border:0;padding:14px 28px;border-radius:9px;font-weight:bold;font-size:17px}
-.x{float:right;font-size:25px;cursor:pointer}
+*{box-sizing:border-box}
+body{background:#0d0a05;color:#fff;font-family:Georgia,serif;margin:0;padding:16px 16px 100px}
+.top{display:flex;align-items:center;gap:10px}
+.logo{color:#d8a94e;font-size:34px;font-weight:bold;letter-spacing:2px}
+.pill{border:1px solid #8a6a2f;border-radius:25px;padding:7px 14px;font-family:Arial;font-size:14px}
+.xp{margin-left:auto;color:#f5c86b}
+.welcome{font-family:Arial;margin-top:18px}
+.name{font-size:44px;line-height:1.05;margin:4px 0 16px}
+.hero{height:240px;border:1px solid #8a6a2f;border-radius:24px;padding:24px;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.85)),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000') center/cover}
+.hero h2{font-size:38px;margin:42px 0 8px}
+.hero p{font-family:Arial;font-size:19px}
+.resume{background:#f0cd8a;border:0;border-radius:30px;padding:15px 42px;font-size:18px}
+#unlockall{background:#171208;border:1px solid #8a6a2f;border-radius:20px;padding:18px;margin:18px 0;cursor:pointer;font-family:Arial;font-size:18px}
+#openMsg{display:none;background:#171208;border:1px solid gold;color:#f5c86b;border-radius:20px;padding:18px;margin:18px 0;font-family:Arial;font-weight:bold;font-size:19px}
+.title{font-size:40px;margin:20px 0 14px}
+.row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+.mini{min-width:62%;border:1px solid #8a6a2f;border-radius:20px;overflow:hidden;background:#171208;cursor:pointer}
+.mini img{width:100%;height:150px;object-fit:cover;display:block}
+.mini div{padding:14px;font-family:Arial;font-size:19px}
+.btn{display:inline-block;border:1px solid #f5c86b;color:#f5c86b;border-radius:25px;padding:8px 20px;margin-top:10px;font-family:Arial}
+.card{background:#171208;border:1px solid #8a6a2f;border-radius:24px;padding:24px;margin:16px 0;cursor:pointer}
+.card h3{font-size:36px;margin:0 0 10px}
+.card p{font-family:Arial;font-size:19px}
+#lesson{display:none;background:#171208;border:1px solid gold;border-radius:24px;padding:22px;line-height:1.7;font-family:Arial}
+.back{background:#f0cd8a;border:0;border-radius:25px;padding:12px 24px;font-weight:bold}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#120e07;border-top:1px solid #55431f;display:flex;justify-content:space-around;padding:10px 0 14px;font-family:Arial;font-size:14px;text-align:center;z-index:5}
+.nav div{cursor:pointer}.nav span{display:block;font-size:25px;color:#f5c86b}
+.box{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);padding:22px;z-index:9;font-family:Arial}
+.panel{background:#171208;border:1px solid gold;border-radius:22px;padding:22px;margin-top:60px;text-align:center}
+input{width:92%;padding:15px;margin:8px 0;border-radius:10px;border:0;font-size:17px}
+.openbtn{background:#f0cd8a;border:0;padding:15px 32px;border-radius:25px;font-weight:bold;font-size:17px}
+.x{float:right;font-size:26px;cursor:pointer}
 </style>
 </head>
 <body>
 
-<h1>BINX</h1>
-<div class="tag">Learn. Earn. Rise.</div>
+<div class="top">
+<div class="logo">BINX</div>
+<div class="pill">NO ADS</div>
+<div class="pill xp">XP 270</div>
+</div>
 
-<div id="unlockall" class="big" onclick="pay()">🔒 Unlock ALL</div>
+<div class="welcome">Welcome back,</div>
+<div class="name">Tushabe<br>Benjamin</div>
+
+<div class="hero">
+<h2>Start with 5K</h2>
+<p>8 Secret Ways + Trading</p>
+<button class="resume" onclick="goWays()">Resume</button>
+</div>
+
+<div id="unlockall" onclick="pay()"><b>🔒 Unlock ALL 5,000</b><br>Airtel 0758 031 419 Batondana John</div>
 <div id="openMsg">🔓 Premium Unlocked</div>
 
-<h2>Learn &amp; Earn Ways</h2>
-<div class="grid" id="grid"></div>
+<h2 class="title" id="ways">8 Secret Ways</h2>
+<div class="row" id="row"></div>
+
+<div class="card" onclick="openLesson('Education FREE','<b>P7:</b> English, Maths, Science, SST past papers.<br><br><b>S4:</b> Biology, Chemistry, Physics, Maths.<br><br><b>S6:</b> Revision guides + past papers.')>
+<h3>🎓 Education FREE</h3>
+<p>P7 S4 S6 Past Papers + Guide</p>
+<span class="btn">Choose Class</span>
+</div>
+
+<div class="card" onclick="openTrading()">
+<h3>📈 Trading Full</h3>
+<p>Strategies + Analysis</p>
+<span class="btn" id="tradeBtn">🔒 Open Trading</span>
+</div>
+
 <div id="lesson"></div>
 
 <div class="box" id="box">
 <div class="panel">
 <span class="x" onclick="closeBox()">✕</span>
-<h2>Unlock ALL</h2>
-<p>Pay, then enter your phone and code.</p>
+<h2>🔒 Unlock ALL 5,000</h2>
+<p>Airtel 0758 031 419<br>Batondana John</p>
+<p>After paying, enter phone and code.</p>
 <input id="phone" placeholder="Phone number">
 <input id="code" placeholder="Code">
 <br><br>
-<button class="open" onclick="check()">Open All</button>
+<button class="openbtn" onclick="check()">Open All</button>
 <p id="msg"></p>
 </div>
+</div>
+
+<div class="nav">
+<div onclick="window.scrollTo(0,0)"><span>⌂</span>Home</div>
+<div onclick="goWays()"><span>$</span>Earn</div>
+<div onclick="goWays()"><span>◎</span>Explore</div>
+<div onclick="goWays()"><span>📖</span>Library</div>
+<div onclick="pay()"><span>👤</span>Profile</div>
 </div>
 
 <script>
 let paid = localStorage.getItem("binxPaid") === "yes";
 
-let ways = [
-["💰","Money","FREE","linear-gradient(135deg,#003d1a,#00a651)","Lesson 1: Start with one skill and one customer.<br><br>Lesson 2: Sell what people need every day.<br><br>Lesson 3: Save part of every money you get."],
-["📈","Trading","PREMIUM","linear-gradient(135deg,#3a2a00,gold)","Lesson 1: Protect your capital first.<br><br>Lesson 2: Never risk all money on one trade.<br><br>Lesson 3: Wait for a clear setup. No revenge trading."],
-["🤖","AI Tools","PREMIUM","linear-gradient(135deg,#001f4d,#0077ff)","Lesson 1: Use AI to write, design and learn faster.<br><br>Lesson 2: Make posters and adverts for businesses.<br><br>Lesson 3: Sell AI services and get paid."],
-["💼","Business","PREMIUM","linear-gradient(135deg,#2b003d,#8e24aa)","Lesson 1: Find a problem people have.<br><br>Lesson 2: Offer a simple solution.<br><br>Lesson 3: Get your first customer before big spending."],
-["🪙","Crypto","PREMIUM","linear-gradient(135deg,#3d1a00,#ff8f00)","Lesson 1: Never share your seed phrase.<br><br>Lesson 2: Start with small money.<br><br>Lesson 3: Understand before you buy."],
-["🇬🇧","English","FREE","linear-gradient(135deg,#001a3d,#c62828)","Lesson 1: Learn 10 new words every day.<br><br>Lesson 2: Speak English for 10 minutes daily.<br><br>Lesson 3: Read one short story every day."]
+let ways=[
+["Dropshipping","https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800","Lesson 1: Choose one product people need.<br><br>Lesson 2: Post it on WhatsApp and TikTok.<br><br>Lesson 3: Take order, then buy from supplier."],
+["Affiliate","https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800","Lesson 1: Join affiliate program.<br><br>Lesson 2: Share your link.<br><br>Lesson 3: Earn commission per sale."],
+["Selling Notes","https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800","Lesson 1: Make clean class notes.<br><br>Lesson 2: Turn them into PDF.<br><br>Lesson 3: Sell to students."],
+["TikTok Money","https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800","Lesson 1: Post short videos daily.<br><br>Lesson 2: Promote products.<br><br>Lesson 3: Grow followers, then earn."],
+["Phone Repair","https://images.unsplash.com/photo-1518770660439-4636190af475?w=800","Lesson 1: Learn phone parts.<br><br>Lesson 2: Practice screen changing.<br><br>Lesson 3: Start with small repairs."],
+["AI Tools","https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800","Lesson 1: Use AI to design posters.<br><br>Lesson 2: Write adverts with AI.<br><br>Lesson 3: Sell service to businesses."],
+["Business","https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800","Lesson 1: Find a problem.<br><br>Lesson 2: Offer simple solution.<br><br>Lesson 3: Get first customer."],
+["Crypto","https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=800","Lesson 1: Never share seed phrase.<br><br>Lesson 2: Start small.<br><br>Lesson 3: Understand before buying."]
 ];
 
 function show(){
-  document.getElementById("unlockall").style.display = paid ? "none" : "block";
-  document.getElementById("openMsg").style.display = paid ? "block" : "none";
-  let h = "";
-  ways.forEach(function(w,i){
-    let free = w[2] === "FREE";
-    let lock = (paid || free) ? "🔓" : "🔒";
-    h += '<div class="card" onclick="openWay('+i+')">';
-    h += '<div class="pic" style="background:'+w[3]+'">'+w[0]+'</div>';
-    h += '<div class="info"><span class="lock">'+lock+'</span><b>'+w[1]+'</b><br>';
-    h += '<span class="'+(free?"free":"prem")+'">'+(paid && !free ? "OPEN" : w[2])+'</span></div></div>';
-  });
-  document.getElementById("grid").innerHTML = h;
+document.getElementById("unlockall").style.display = paid ? "none" : "block";
+document.getElementById("openMsg").style.display = paid ? "block" : "none";
+document.getElementById("tradeBtn").innerHTML = paid ? "🔓 Open Trading" : "🔒 Open Trading";
+let h="";
+ways.forEach(function(w,i){
+h += '<div class="mini" onclick="openWay('+i+')"><img src="'+w[1]+'"><div>'+w[0]+'<br><span class="btn">'+(paid?"🔓 Open":"🔒 Open")+'</span></div></div>';
+});
+document.getElementById("row").innerHTML=h;
 }
-
 function openWay(i){
-  let free = ways[i][2] === "FREE";
-  if(!paid && !free){ pay(); return; }
-  let l = document.getElementById("lesson");
-  l.style.display = "block";
-  l.innerHTML = '<button class="back" onclick="closeLesson()">← Back</button>' +
-    '<h2>🔓 '+ways[i][1]+'</h2><p>'+ways[i][4]+'</p>';
-  l.scrollIntoView();
+if(!paid){pay();return;}
+openLesson("🔓 "+ways[i][0],ways[i][2]);
 }
-
-function closeLesson(){ document.getElementById("lesson").style.display = "none"; }
-function pay(){ document.getElementById("box").style.display = "block"; }
-function closeBox(){ document.getElementById("box").style.display = "none"; }
-
+function openTrading(){
+if(!paid){pay();return;}
+openLesson("🔓 Trading Full","Lesson 1: Protect capital first.<br><br>Lesson 2: Never risk all money on one trade.<br><br>Lesson 3: Wait for clear setup.<br><br>Lesson 4: Analyse before entering.");
+}
+function openLesson(t,b){
+let l=document.getElementById("lesson");
+l.style.display="block";
+l.innerHTML='<button class="back" onclick="closeLesson()">← Back</button><h2>'+t+'</h2><p>'+b+'</p>';
+l.scrollIntoView();
+}
+function closeLesson(){document.getElementById("lesson").style.display="none";}
+function goWays(){document.getElementById("ways").scrollIntoView();}
+function pay(){if(paid){alert("🔓 Premium Unlocked");return;}document.getElementById("box").style.display="block";}
+function closeBox(){document.getElementById("box").style.display="none";}
 function check(){
-  let phone = document.getElementById("phone").value.trim();
-  let code = document.getElementById("code").value.trim();
-  let codes = ["8270","1860","6390","6191","6734","7265","1466","5426","6578","9322"];
-  if(!phone){
-    document.getElementById("msg").innerHTML = "Type phone number";
-    return;
-  }
-  if(codes.includes(code)){
-    paid = true;
-    localStorage.setItem("binxPaid","yes");
-    closeBox();
-    show();
-    alert("🔓 Premium Unlocked");
-  }else{
-    document.getElementById("msg").innerHTML = "❌ Wrong code";
-  }
+let phone=document.getElementById("phone").value.trim();
+let code=document.getElementById("code").value.trim();
+let codes=["8270","1860","6390","6191","6734","7265","1466","5426","6578","9322"];
+if(!phone){document.getElementById("msg").innerHTML="Type phone number";return;}
+if(codes.includes(code)){
+paid=true;
+localStorage.setItem("binxPaid","yes");
+closeBox();show();
+alert("🔓 Premium Unlocked");
+}else{
+document.getElementById("msg").innerHTML="❌ Wrong code";
 }
-
+}
 show();
 </script>
 </body>

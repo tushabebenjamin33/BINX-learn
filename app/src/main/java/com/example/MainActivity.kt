@@ -338,13 +338,13 @@ fun Payment(back:()->Unit,paid:()->Unit){
   Text("‹ Back",color=Gold,modifier=Modifier.padding(16.dp).clickable{back()})
   TitleBlock("UNLOCK","Unlock All","Money, Trading and Education, full access. Scroll down 👇")
   GoldCard{
-   Text("UGX 10,000",color=LightGold,fontSize=36.sp,fontWeight=FontWeight.Bold)
+   Text("UGX 5,000",color=LightGold,fontSize=36.sp,fontWeight=FontWeight.Bold)
    Text("Send Mobile Money to:",color=Cream,modifier=Modifier.padding(top=12.dp))
    Text("0758031419",color=LightGold,fontSize=28.sp,fontWeight=FontWeight.Bold)
    Text("Name: Batondana John",color=Cream,fontSize=20.sp,fontWeight=FontWeight.Bold)
    Text("1. Send money\n2. Screenshot payment\n3. Send screenshot on WhatsApp\n4. Get unlock code",color=Grey,modifier=Modifier.padding(top=10.dp))
    Button(onClick={
-    val msg=Uri.encode("Hello, I paid UGX 10,000 for BINX-learn to Batondana John 0758031419. Here is my screenshot, send me unlock code.")
+    val msg=Uri.encode("Hello, I paid UGX 5,000 for BINX-learn to Batondana John 0758031419. Here is my screenshot, send me unlock code.")
     context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://wa.me/256758031419?text=$msg")))
    },colors=ButtonDefaults.buttonColors(containerColor=Gold),modifier=Modifier.padding(top=16.dp)){
     Text("💬 WhatsApp 0758031419",color=Black,fontWeight=FontWeight.Bold)

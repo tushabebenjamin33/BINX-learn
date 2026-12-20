@@ -80,4 +80,30 @@ show(h+'<button onclick="edu()">Choose Paper</button></div>');return}
 var q=qs[qi].split("|");
 show('<div class="in" style="padding-top:70px"><div class="paper"><h2>BINX '+paperName+' PAPER 1</h2><p style="text-align:center">Question '+(qi+1)+"/"+qs.length+'</p><hr><p><b>'+(qi+1)+".</b> "+q[0]+'</p><button class="ans" onclick="paperAns(0)">A. '+q[1]+'</button><button class="ans" onclick="paperAns(1)">B. '+q[2]+'</button><button class="ans" onclick="paperAns(2)">C. '+q[3]+"</button></div></div>")}
 function paperAns(i){var q=papers[paperName].split("~")[qi].split("|");myans.push(i);if(i==q[4])score++;qi++;showPaper()}
+</script> <div style="background:#111;border:1px solid gold;padding:15px;border-radius:12px;margin:15px;text-align:center">
+<h3 style="color:gold">🔐 Unlock BINX Premium</h3>
+<input id="code" placeholder="Enter your code" style="padding:12px;width:80%;border-radius:8px">
+<br><br>
+<button onclick="unlock()" style="background:gold;padding:12px 25px;border:0;border-radius:8px;font-weight:bold">Unlock</button>
+<p id="msg"></p>
+<div id="premium" style="display:none;color:white">
+<h3>✅ Premium Unlocked</h3>
+<p>Welcome to BINX Premium.</p>
+</div>
+</div>
+<script>
+function unlock(){
+let codes=["BINX-7392","BINX-4815","BINX-9064"];
+let c=document.getElementById("code").value.trim().toUpperCase();
+if(codes.includes(c)){
+document.getElementById("premium").style.display="block";
+document.getElementById("msg").innerHTML="✅ Correct code";
+localStorage.setItem("binxPremium","yes");
+}else{
+document.getElementById("msg").innerHTML="❌ Invalid code";
+}
+}
+if(localStorage.getItem("binxPremium")=="yes"){
+document.getElementById("premium").style.display="block";
+}
 </script></body></html>

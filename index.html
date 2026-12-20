@@ -27,9 +27,9 @@ body{background:#0d0a05;color:#fff;font-family:Georgia,serif;margin:0;padding:16
 .card{background:#171208;border:1px solid #8a6a2f;border-radius:24px;padding:22px;margin:16px 0}
 .card h3{font-size:29px;margin:0 0 8px}
 .card p{font-family:Arial;font-size:18px}
-#lesson{display:none;position:fixed;inset:0;background:#0d0a05;z-index:8;overflow-y:auto;padding:20px 18px 90px;font-family:Arial;line-height:1.6}
+#lesson{display:none;position:fixed;inset:0;background:#0d0a05;z-index:8;overflow-y:auto;padding:20px 18px 90px;font-family:Arial;line-height:1.65}
 .step{display:flex;gap:14px;margin:18px 0;background:#171208;border:1px solid #8a6a2f;border-radius:18px;padding:14px}
-.step img{width:38%;height:145px;object-fit:cover;border-radius:14px}
+.step img{width:36%;height:160px;object-fit:cover;border-radius:14px;flex-shrink:0}
 .step b{color:#f5c86b}
 .back{background:#f0cd8a;border:0;border-radius:25px;padding:12px 24px;font-weight:bold}
 .strat{border:1px solid #8a6a2f;border-radius:18px;overflow:hidden;margin:14px 0;background:#171208}
@@ -48,34 +48,31 @@ input{width:92%;padding:15px;margin:8px 0;border-radius:10px;border:0;font-size:
 <div class="top"><div class="logo">BINX</div><div class="pill">NO ADS</div><div class="pill xp">XP 270</div></div>
 <div class="welcome">Welcome,</div>
 <div class="name" id="userName">Welcome</div>
-<div class="hero"><h2>Start with 5K</h2><p>8 Secret Ways + Trading</p><button class="resume" onclick="goWays()">Resume</button></div>
+<div class="hero"><h2>Start with 5K</h2><p>8 Secret Ways + Trading</p><button class="resume" onclick="openWaysList()">Resume</button></div>
 <div id="unlockall" onclick="pay()"><b>🔒 Unlock ALL 5,000</b><br>Airtel 0758 031 419 Batondana John</div>
 <div id="openMsg">🔓 Premium Unlocked</div>
-<h2 class="title" id="ways">8 Secret Ways</h2>
+<h2 class="title">8 Secret Ways</h2>
 <div class="row" id="row"></div>
 <div class="card" onclick="openEdu()"><h3>🎓 Education FREE</h3><p>P7 S4 S6 Past Papers + Guide</p><span class="btn">Choose Class</span></div>
 <div class="card" onclick="openTrading()"><h3>📈 Trading Full</h3><p>Strategies + Analysis</p><span class="btn" id="tradeBtn">🔒 Open Trading</span></div>
 <div id="lesson"></div>
 <div class="box" id="box"><div class="panel">
 <span class="x" onclick="closeBox()">✕</span>
-<h2>🔒 Unlock ALL 5,000</h2>
-<p>Airtel 0758 031 419<br>Batondana John</p>
+<h2>🔒 Unlock ALL 5,000</h2><p>Airtel 0758 031 419<br>Batondana John</p>
 <p>After paying, enter phone and code.</p>
-<input id="phone" placeholder="Phone number">
-<input id="code" placeholder="Code"><br><br>
-<button class="openbtn" onclick="check()">Open All</button>
-<p id="msg"></p>
+<input id="phone" placeholder="Phone number"><input id="code" placeholder="Code"><br><br>
+<button class="openbtn" onclick="check()">Open All</button><p id="msg"></p>
 </div></div>
 <div class="nav">
-<div onclick="window.scrollTo(0,0)"><span>⌂</span>Home</div>
-<div onclick="goWays()"><span>$</span>Earn</div>
-<div onclick="goWays()"><span>◎</span>Explore</div>
-<div onclick="goWays()"><span>📖</span>Library</div>
+<div onclick="closeLesson();window.scrollTo(0,0)"><span>⌂</span>Home</div>
+<div onclick="openWaysList()"><span>$</span>Earn</div>
+<div onclick="openWaysList()"><span>◎</span>Explore</div>
+<div onclick="openEdu()"><span>📖</span>Library</div>
 <div onclick="changeName()"><span>👤</span>Profile</div>
 </div>
 <script>
 var paid = localStorage.getItem("binxPaid") === "yes";
-var P = {
+var P={
 shop:"https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800",
 phone:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800",
 money:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800",
@@ -89,86 +86,19 @@ crypto:"https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=800",
 chart:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800",
 chart2:"https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=800",
 chart3:"https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=800",
-study:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800"
-};
-var ways = [
-{name:"Dropshipping",img:P.shop,steps:[[P.shop,"What is it?","Sell product you do not keep at home. Customer pays you, supplier sends to customer."],[P.phone,"Post it","Post clear pictures on WhatsApp and TikTok daily. One product people need."],[P.money,"Profit","Supplier 20,000, sell 30,000, keep 10,000."]]},
-{name:"Affiliate",img:P.pay,steps:[[P.pay,"What is it?","Promote product with your link. Buyer uses link, you get commission."],[P.video,"Promote","Short video showing how product works."],[P.money,"Get paid","No stock, no delivery."]]},
-{name:"Selling Notes",img:P.notes,steps:[[P.notes,"What is it?","Students need clean notes. Turn notes into PDF, sell them."],[P.study,"Make notes","One subject, short clear notes, PDF on phone."],[P.money,"Sell","Free sample, full notes 2,000-5,000."]]},
-{name:"TikTok Money",img:P.video,steps:[[P.video,"What is it?","Promote products or skill to many people free."],[P.phone,"Post daily","One video daily, talk first 3 seconds."],[P.money,"Earn","Businesses pay you to advertise."]]},
-{name:"Phone Repair",img:P.repair,steps:[[P.repair,"What is it?","Screens, batteries, charging ports always have customers."],[P.phone,"Learn","Learn parts, practice on dead phone."],[P.money,"Earn","Honest, return on time, trust brings customers."]]},
-{name:"AI Tools",img:P.ai,steps:[[P.ai,"What is it?","AI designs posters and adverts for businesses."],[P.phone,"Samples","Make 3 sample posters for shop or salon."],[P.money,"Sell","Charge for next posters."]]},
-{name:"Business",img:P.biz,steps:[[P.biz,"What is it?","Find problem, offer solution, get paid."],[P.phone,"First customer","Sell first, grow after. No big shop first."],[P.money,"Records","Write money in and out."]]},
-{name:"Crypto",img:P.crypto,steps:[[P.crypto,"What is it?","Digital money, price moves fast."],[P.phone,"Safety","Never share seed phrase."],[P.money,"Start small","Learn first, small money only."]]}
-];
-var strategies = [
-{name:"Trend Following",img:P.chart,steps:[[P.chart,"See trend","Higher highs and lows = up, BUY only. Lower = down, SELL only."],[P.chart2,"Entry","Wait pullback, then continue trend."],[P.money,"Stop loss","Below last low for buy."]]},
-{name:"Support and Resistance",img:P.chart2,steps:[[P.chart2,"Levels","Support is floor, resistance is ceiling."],[P.chart,"Entry","Buy support, sell resistance after confirmation."],[P.money,"Stop loss","Just beyond level."]]},
-{name:"Breakout",img:P.chart3,steps:[[P.chart3,"Break","Big candle closes beyond strong level."],[P.chart,"Entry","Wait close or retest."],[P.money,"Stop loss","Back inside range."]]},
-{name:"Moving Average",img:P.chart,steps:[[P.chart,"50 MA","Above MA buyers strong, below sellers strong."],[P.chart2,"Entry","Buy pullback to MA in uptrend."],[P.money,"Warning","Sideways gives false signals."]]},
-{name:"RSI Strategy",img:P.chart2,steps:[[P.chart2,"RSI","70 overbought, 30 oversold."],[P.chart,"Entry","Uptrend, buy when RSI returns from 30."],[P.money,"Mistake","Selling every 70 in uptrend."]]},
-{name:"Candlestick Patterns",img:P.chart3,steps:[[P.chart3,"Engulfing","Big candle swallows previous, control changed."],[P.chart2,"Where","At support or resistance is strong."],[P.money,"Stop loss","Beyond pattern low or high."]]},
-{name:"Risk Management",img:P.money,steps:[[P.money,"1-2% rule","Account 100,000, risk 1,000-2,000 per trade."],[P.chart,"Stop loss","Always use it. No revenge trading."],[P.biz,"Survive","Survive first, profit second."]]}
-];
-function show(){
-document.getElementById("unlockall").style.display = paid ? "none" : "block";
-document.getElementById("openMsg").style.display = paid ? "block" : "none";
-document.getElementById("tradeBtn").innerHTML = paid ? "🔓 Open Trading" : "🔒 Open Trading";
-var h = "";
-for(var i=0;i<ways.length;i++){
-h += '<div class="mini" onclick="openWay('+i+')"><img src="'+ways[i].img+'"><div>'+ways[i].name+'<br><span class="btn">'+(paid?"🔓 Open":"🔒 Open")+'</span></div></div>';
-}
-document.getElementById("row").innerHTML = h;
-}
-function stepsHTML(steps){
-var h = "";
-for(var i=0;i<steps.length;i++){
-h += '<div class="step"><img src="'+steps[i][0]+'"><div><b>'+steps[i][1]+'</b><br>'+steps[i][2]+'</div></div>';
-}
-return h;
-}
-function openLesson(title,body){
-var l = document.getElementById("lesson");
-l.style.display = "block";
-l.innerHTML = '<button class="back" onclick="closeLesson()">← Back</button><h2>'+title+'</h2>'+body;
-l.scrollTop = 0;
-}
-function openWay(i){ if(!paid){pay();return;} openLesson("🔓 "+ways[i].name, stepsHTML(ways[i].steps)); }
-function openEdu(){ openLesson("🎓 Education FREE", stepsHTML([[P.notes,"P7","English, Maths, Science, SST papers."],[P.study,"S4","Biology, Chemistry, Physics, Maths."],[P.biz,"S6","Guides and papers. Mark, revise failed."]])); }
-function openTrading(){
-if(!paid){pay();return;}
-var h = '<button class="back" onclick="closeLesson()">← Back</button><h2>🔓 Trading Full</h2><p>Pick strategy:</p>';
-for(var i=0;i<strategies.length;i++){
-h += '<div class="strat" onclick="openStrategy('+i+')"><img src="'+strategies[i].img+'"><div><b>'+strategies[i].name+'</b><br><span class="btn">🔓 Learn</span></div></div>';
-}
-var l = document.getElementById("lesson");
-l.style.display = "block"; l.innerHTML = h; l.scrollTop = 0;
-}
-function openStrategy(i){ openLesson("📈 "+strategies[i].name, stepsHTML(strategies[i].steps)+'<button class="back" onclick="openTrading()">← All Strategies</button>'); }
-function closeLesson(){ document.getElementById("lesson").style.display = "none"; }
-function goWays(){ document.getElementById("ways").scrollIntoView(); }
-function pay(){ if(paid){alert("🔓 Premium Unlocked");return;} document.getElementById("box").style.display = "block"; }
-function closeBox(){ document.getElementById("box").style.display = "none"; }
-function check(){
-var phone = document.getElementById("phone").value.trim();
-var code = document.getElementById("code").value.trim();
-var codes = ["8270","1860","6390","6191","6734","7265","1466","5426","6578","9322"];
-if(!phone){ document.getElementById("msg").innerHTML = "Type phone number"; return; }
-if(codes.indexOf(code) !== -1){
-paid = true; localStorage.setItem("binxPaid","yes"); closeBox(); show(); alert("🔓 Premium Unlocked");
-} else { document.getElementById("msg").innerHTML = "❌ Wrong code"; }
-}
-function loadName(){
-var n = localStorage.getItem("binxName");
-if(!n){ n = prompt("Type your name"); if(n){ localStorage.setItem("binxName",n); } }
-document.getElementById("userName").innerHTML = n || "Welcome";
-}
-function changeName(){
-var n = prompt("Type your name");
-if(n){ localStorage.setItem("binxName",n); loadName(); }
-}
-loadName();
-show();
-</script>
-</body>
-</html>
+study:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800"};
+var ways=[
+{name:"Dropshipping",img:P.shop,steps:[
+[P.shop,"1. What is it really?","You are middleman. You do NOT buy stock first. You find customer first, customer pays you, THEN you buy from supplier cheaper, supplier/boda delivers to customer. Difference is yours."],
+[P.biz,"2. Suppliers examples","Uganda: Kikuubo Kampala wholesale shops, Jiji.ug sellers, Jumia sellers. Outside: AliExpress, Alibaba (cheap but slow delivery). Start Uganda supplier so delivery is same day. Ask supplier: wholesale price? Can you deliver to my customer? Send me clear photos."],
+[P.video,"3. TikTok makes them buy","Do not just post photo. Show problem then solution. Example mini blender: first 3 seconds say Stop pounding tomatoes by hand! Show it blending in 10 seconds, show juice. End: 35,000 only, WhatsApp me, pay on delivery in Kampala. People buy because they SEE it work."],
+[P.phone,"4. Customer messages you","Reply fast, ask: location? phone number? Confirm price + delivery fee. Example: Blender 35,000 + delivery 5,000 = 40,000. Send mobile money or pay boda on delivery."],
+[P.money,"5. You go to supplier","Supplier price was 22,000. You pay supplier 22,000, boda 5,000, customer paid 40,000. You keep 13,000. That is dropshipping. Repeat with product that sold."]]},
+{name:"Affiliate",img:P.pay,steps:[
+[P.pay,"1. What is it?","Company gives you special link. You share link, person buys, company pays you commission, like 10-30%. You never touch product."],
+[P.biz,"2. Where examples","Jumia affiliate, Amazon Associates, betting companies, online courses, hosting companies. Start with product you understand."],
+[P.video,"3. TikTok makes them click","Teach first, sell second. Example: 3 mistakes killing your phone battery, last tip use this powerbank, link in bio. People click because you helped them."],
+[P.phone,"4. Put link everywhere","TikTok bio, WhatsApp status, YouTube description. Pin comment with link."],
+[P.money,"5. Payment","Dashboard shows clicks and sales. Example 20 people buy 50,000 item, 10% = 5,000 each, you get 100,000."]]},
+{name:"Selling Notes",img:P.notes,steps:[
+[P.notes,"1. What

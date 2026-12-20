@@ -89,13 +89,14 @@ fun BinxApp() {
       screen=="Profile" -> Profile(name,{name=it},unlocked,percent,done.size,{screen=""},{screen="Payment"})
       screen=="Payment" -> Payment({screen=""}){ unlocked=true; screen="Profile" }
       selected != null -> Detail(selected!!,done,{selected=null}){ key -> if(key !in done){ done=done+key; xp+=10 } }
-      tab=="Home" -> HomeScreen(percent,{tab="Money"},{tab="Trading"},{tab="Learn"},{selected=it},{screen="Payment"})
+      tab=="Home" -> HomeScreen(percent,{if(unlocked)tab="Money" else screen="Payment"},{tab="Trading"},{tab="Learn"},{selected=it},{screen="Payment"})
       tab=="Money" -> ListScreen("Money Making Ways","12 proven ways. Pick one and start today. Scroll down 👇","UNLOCKED • MONEY",money){selected=it}
       tab=="Trading" -> ListScreen("Trading","Learn how markets move. Scroll down 👇","MONEY • TRADING",trading){selected=it}
       else -> ListScreen("Education","Choose your class. Scroll down 👇","SCHOOL • EDUCATION",education){selected=it}
      }
     }
-    BottomBar(tab){ tab=it; selected=null; screen="" }
+    BottomBar(tab){ if(it=="Money" && !unlocked){screen="Payment"} else {tab=it; selected=null; screen=""} }
+   
    }
   }
  }

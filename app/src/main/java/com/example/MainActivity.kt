@@ -150,7 +150,7 @@ fun picture(item:Item):String = when(item.title) {
  "Candles" -> "🕯️ 🟩 🟥 📊 👀"
  "Reading the Trend" -> "📈 ↗️ ↘️ ➡️ 🎯"
  "Strategies" -> "🎯 🧱 💥 📈 💰"
- "Risk Management" -> "🛡️ 💰 ⚠️
+ "Risk Management" -> "🛡️ 💰 ⚠️"
   "Entries and Exits" -> "🚪 📈 🎯 🚪 💰"
  "Support and Resistance" -> "🧱 📉 ⬆️ 📈 ⬇️"
  "Primary 7" -> "🎓 📚 ✏️ 📝 🏆"

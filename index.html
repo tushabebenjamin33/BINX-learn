@@ -3,71 +3,33 @@
 *{box-sizing:border-box}body{font-family:Arial;margin:0;background:#070503;color:#fff8e7;padding:16px 14px 92px}
 .top{display:flex;justify-content:space-between}.logo{font-family:Georgia;color:#e8c476;font-size:29px;font-weight:bold}
 .pill{border:1px solid #a67c2e;color:#e8c476;border-radius:30px;padding:8px 14px;background:#1d1508;font-weight:bold}
-.welcome{color:#c9b995;margin-top:22px}.name{font-family:Georgia;font-size:34px;font-weight:bold}
-.box{margin-top:16px;border:1.5px solid #a67c2e;border-radius:30px;overflow:hidden;position:relative;cursor:pointer;background:#000}
-.box img{width:100%;height:235px;object-fit:cover;display:block}.fade{position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.96))}
-.txt{position:absolute;left:0;right:0;bottom:0;padding:20px}.box h2{font-family:Georgia;font-size:30px;margin:7px 0 3px}.box p{margin:0;color:#e7dcc0}
-.tag{background:#eec97e;color:#111;border-radius:30px;padding:6px 13px;font-weight:bold;font-size:12px}
+.welcome{color:#c9b995;margin-top:20px}.name{font-family:Georgia;font-size:33px;font-weight:bold}
+.row{display:flex;gap:14px;align-items:center;background:#14100a;border:1.5px solid #a67c2e;border-radius:24px;padding:12px;margin-top:13px;cursor:pointer}
+.row img{width:112px;height:112px;object-fit:cover;border-radius:18px;flex:none}
+.num{background:#eec97e;color:#111;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+.row h2{font-family:Georgia;font-size:23px;margin:4px 0}.row p{margin:0;color:#d8c9a3}.arrowR{margin-left:auto;color:#e8c476;font-size:28px}
+.tag{background:#eec97e;color:#111;border-radius:30px;padding:4px 10px;font-weight:bold;font-size:11px}
 .back{background:#1d1508;border:1px solid #a67c2e;color:#e8c476;padding:11px 19px;border-radius:30px;margin:16px 0;font-weight:bold}
-.panel,.about{background:#14100a;border:1px solid #a67c2e;border-radius:26px;padding:20px;margin-top:18px;line-height:1.75;color:#e7dcc0}
+.panel,.about{background:#14100a;border:1px solid #a67c2e;border-radius:24px;padding:19px;margin-top:16px;line-height:1.7;color:#e7dcc0}
 input{width:100%;padding:16px;border-radius:16px;border:1px solid #a67c2e;background:#000;color:#fff;font-size:18px;margin:10px 0}
 .proceed{position:fixed;right:16px;bottom:82px;background:#eec97e;border:0;padding:17px 24px;border-radius:19px;font-weight:bold;z-index:9}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0d0a06;display:flex;justify-content:space-around;padding:11px;font-size:13px;text-align:center;z-index:9}
 .nav b{color:#e8c476;font-size:23px;display:block}.gold{background:#eec97e;border:0;padding:14px 23px;border-radius:30px;font-weight:bold}
-.arrow{text-align:center;color:#e8c476;font-size:34px}.explain{display:none;background:#241a08;padding:18px;line-height:1.75}
-.hero{width:100%;height:240px;object-fit:cover;border-radius:30px;border:1.5px solid #a67c2e}
-.quote{background:#241a08;border:1px solid #e8c476;border-radius:26px;padding:21px;margin-top:18px;font-family:Georgia;font-size:20px;color:#eec97e;line-height:1.6}
-h1{font-family:Georgia}.candles{display:flex;gap:45px;justify-content:center;background:#0d0a06;border:1px solid #a67c2e;border-radius:26px;padding:28px;text-align:center}
-.candle{width:54px;height:120px;position:relative;margin:35px auto}.candle:before{content:"";position:absolute;left:26px;top:-35px;width:3px;height:190px;background:#fff}
-.green{background:#16c784}.red{background:#ea3943}
+.down{text-align:center;color:#e8c476;font-size:28px}.explain{display:none;background:#241a08;border:1px solid #a67c2e;border-radius:0 0 24px 24px;padding:18px;line-height:1.75;margin-top:-8px}
+.hero{width:100%;height:215px;object-fit:cover;border-radius:26px;border:1.5px solid #a67c2e}
+.quote{background:#241a08;border:1px solid #e8c476;border-radius:24px;padding:20px;margin-top:16px;font-family:Georgia;font-size:19px;color:#eec97e;line-height:1.6}
+h1{font-family:Georgia}.candles{display:flex;gap:40px;justify-content:center;background:#0d0a06;border:1px solid #a67c2e;border-radius:24px;padding:24px;text-align:center}
+.candle{width:52px;height:115px;position:relative;margin:32px auto}.candle:before{content:"";position:absolute;left:25px;top:-32px;width:3px;height:180px;background:#fff}.green{background:#16c784}.red{background:#ea3943}
 </style></head><body>
 <div class="top"><span class="logo">BINX-learn</span><span class="pill">✨ 0 XP</span></div><div id="app"></div>
 <div class="nav"><div onclick="home()"><b>⌂</b>Home</div><div onclick="classes()"><b>🎓</b>Learn</div><div onclick="trading()"><b>📈</b>Trading</div><div onclick="openMoney()"><b>💰</b>Money</div></div>
 <script>
-let myname=localStorage.getItem('n')||'Tushabe Benjamin';
-const U=id=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=1000&q=80';
-const I={edu:U('photo-1509062522246-3755977927d7'),kids:U('photo-1580582932707-520aed937b7b'),stu:U('photo-1522202176988-66273c2fd55f'),grad:U('photo-1523050854058-8df90110c9f1'),trade:U('photo-1611974789855-9c2a0a7236a3'),chart:U('photo-1590283603385-17ffb3a7f29f'),money:U('photo-1556742049-0cfed4f6a45d'),shop:U('photo-1472851294608-062f824d29cc'),phone:U('photo-1512941937669-90a1b58e7e9c'),lap:U('photo-1496181133206-80ce9b88a853'),vid:U('photo-1611162617213-7d7a39e9b1d7'),book:U('photo-1544716278-ca5e3f4abd8c'),des:U('photo-1561070791-2526d30994b5'),sci:U('photo-1532094349884-543bc11b234d'),map:U('photo-1524661136-423995f22d0b'),math:U('photo-1635372722656-389f87a17b39'),eng:U('photo-1456513080510-7bf3a84b82f8'),re:U('photo-1507692049790-de58290a4334'),bio:U('photo-1530026405186-ed1f139313f8'),chem:U('photo-1603126857599-f6e157fa2fe6'),phy:U('photo-1636466497217-26a8cbeaf0aa'),note:U('photo-1455390582262-044cdead277a'),paper:U('photo-1434030216411-0b793f4b4173'),
-mount:U('photo-1506905925346-21bda4d32df4'),cloud:U('photo-1534088568595-a066f410bcda'),forest:U('photo-1441974231531-c6227db76b6e'),people:U('photo-1529156069898-49953e39b3ac'),ship:U('photo-1494412574643-ff11b0a5c1c3'),flag:U('photo-1529107386315-e1a2ed48a620'),farm:U('photo-1500382017468-9049fed747ef'),city:U('photo-1449824913935-59a10b8d2000'),globe:U('photo-1521295121783-8a321d551ad2'),
-tiktok:U('photo-1611926653458-09294b3142bf'),boxes:U('photo-1586528116311-ad8dd3c8310d'),camera:U('photo-1574717024653-61fd2cf4d44d'),pay:U('photo-1563013544-824ae1b704d3'),deliver:U('photo-1580674285054-bed31e145f59'),chess:U('photo-1528819622765-d6bcf132f793'),risk:U('photo-1454165804606-c3d57bc86b40'),target:U('photo-1460925895917-afdab827c52f'),fb:U('photo-1563986768609-322da13575f3')};
-const about='<div class="about"><h3 style="color:#fff">About this app</h3>BINX-learn helps candidates pass PLE, UCE, UACE, learn trading, make money online. Black en gold 🖤💛</div>';
-function box(img,tag,t,s,fn,x){return '<div class="box" onclick="'+fn+'"><img src="'+img+'"><div class="fade"></div><div class="txt"><span class="tag">'+tag+'</span><h2>'+t+'</h2><p>'+s+'</p></div>'+(x||'')+'</div>'}
-function show(h){app.innerHTML=h+about;scrollTo(0,0)}
-function home(){show('<div class="welcome">Welcome</div><div class="name">'+myname+'</div>'+box(I.edu,'FREE','🎓 Education','P7 • S4 • S6 only','classes()')+box(I.trade,'CHARTS','📈 Trading','Topics • Strategies','trading()')+box(I.money,'ONLINE','💰 Money Making Ways','Phone + screenshot','openMoney()'))}
-const SI={SST:I.map,English:I.eng,RE:I.re,Science:I.sci,Mathematics:I.math,Biology:I.bio,Chemistry:I.chem,Physics:I.phy,History:I.book,Geography:I.map,Economics:I.money,Literature:I.book};
-const SSTPIC=[I.map,I.mount,I.cloud,I.forest,I.people,I.ship,I.flag,I.flag,I.farm,I.globe];
-const C={
-P7:['PLE',I.kids,{SST:['Location of Africa on Map of World','Physical Features of Africa','Climate of Africa','Vegetation of Africa','People of Africa','Foreign Influence in Africa','Nationalism: Pan-Africanists','Post Independence: OAU AU','Economic Developments','Major World Organisations'],English:['Comprehension','Tenses','Vocabulary','Letter Writing','Composition'],RE:['Creation','Bible','Jesus','Church','Islam'],Science:['Human Body','Plants','Animals','Soil','Energy'],Mathematics:['Numbers','Fractions','Percentages','Geometry','Algebra']}],
-S4:['UCE',I.stu,{Biology:['Cell','Nutrition','Respiration','Genetics','Ecology'],Chemistry:['Atomic Structure','Periodic Table','Bonding','Acids Bases'],Physics:['Motion','Forces','Energy','Electricity'],Mathematics:['Algebra','Geometry','Trigonometry','Statistics'],English:['Comprehension','Summary','Grammar','Essay'],History:['East Africa','Colonial Rule','Nationalism'],Geography:['Map Reading','Climate','Agriculture'],RE:['Old Testament','New Testament','Ethics']}],
-S6:['UACE',I.grad,{Economics:['Demand Supply','Markets','Banking','Inflation'],Literature:['Prose','Poetry','Drama'],Mathematics:['Calculus','Statistics','Probability'],History:['African History','Nationalism'],Geography:['Physical','Human','Fieldwork'],Biology:['Genetics','Ecology','Evolution'],Chemistry:['Organic','Inorganic'],Physics:['Mechanics','Waves','Electricity']}]};
-function classes(){show('<button class="back" onclick="home()">← Back</button><h1>🎓 Education</h1>'+Object.keys(C).map(c=>box(C[c][1],C[c][0],c,'Candidates','subjects(\''+c+'\')')).join(''))}
-function subjects(c){show('<button class="back" onclick="classes()">← Back</button><h1>'+c+' '+C[c][0]+'</h1>'+Object.keys(C[c][2]).map(s=>box(SI[s]||I.book,c,s,'Notes • Papers','subject(\''+c+'\',\''+s+'\')')).join(''))}
-function subject(c,s){let e=C[c][0];show('<button class="back" onclick="subjects(\''+c+'\')">← Back</button><h1>'+s+' '+c+'</h1>'+box(I.note,'NOTES','📖 Notes','All topics','notes(\''+c+'\',\''+s+'\')')+box(I.paper,'GUIDE','Past Paper Qn and Guide','','paper(\''+c+'\',\''+s+'\',\'Past Paper\')')+box(I.paper,'GUIDE','Expected Qn and Guide','','paper(\''+c+'\',\''+s+'\',\'Expected\')')+box(I.paper,'GUIDE','Last Year '+e+' and Guide','','paper(\''+c+'\',\''+s+'\',\'Last Year\')'))}
-function tog(el){let e=el.querySelector('.explain');e.style.display=e.style.display=='block'?'none':'block'}
-function notes(c,s){show('<button class="back" onclick="subject(\''+c+'\',\''+s+'\')">← Back</button><h1>'+s+' Notes</h1>'+C[c][2][s].map((t,i)=>box(s=='SST'?SSTPIC[i]:SI[s],'TOPIC '+(i+1),t,'Tap open','tog(this)','<div class="explain"><b>'+t+'</b><br>Clear: meaning, points, example. Definition → Points → Example → Conclusion.</div>')).join(''))}
-function paper(c,s,k){show('<button class="back" onclick="subject(\''+c+'\',\''+s+'\')">← Back</button><h1>'+k+' '+s+'</h1><div class="panel"><b>Q1</b> Explain '+C[c][2][s][0]+'<br><b>Guide:</b> definition, points, examples, conclusion.</div>')}
-const ST=['Breakout','Trend Following','Support Bounce','Moving Average','RSI','Scalping','Swing','Price Action'];
-function trading(){let t=[['Candles',I.trade],['Reading the Trend',I.chart],['Strategies',I.chess],['Risk Management',I.risk],['Entries and Exits',I.target]];
-show('<button class="back" onclick="home()">← Back</button><h1>📈 Trading</h1>'+t.map(x=>box(x[1],'TOPIC',x[0],'Tap open',x[0]=='Strategies'?'strats()':x[0]=='Candles'?'candles()':'strat(\''+x[0]+'\')')).join(''))}
-function candles(){show('<button class="back" onclick="trading()">← Back</button><h1>Candles</h1><div class="candles"><div><div class="candle green"></div><b style="color:#16c784">BULLISH</b><br>Close above open<br>Buyers strong</div><div><div class="candle red"></div><b style="color:#ea3943">BEARISH</b><br>Close below open<br>Sellers strong</div></div><div class="panel"><b>Body:</b> thick part, open to close.<br><b>Wick:</b> thin line, highest and lowest price.<br><b>Long body:</b> strong move.<br><b>Long wick:</b> price rejected that side.<br><br>Example: long green body = buyers pushed price up strongly.</div><div class="quote">One candle tells a story: who won, buyers or sellers?</div>')}
-function strats(){show('<button class="back" onclick="trading()">← Back</button><h1>Strategies</h1>'+ST.map(s=>box(I.chart,'STRATEGY',s,'Explanation + pic','strat(\''+s+'\')')).join(''))}
-function strat(s){show('<button class="back" onclick="trading()">← Back</button><h1>'+s+'</h1><img class="hero" src="'+I.trade+'"><div class="panel">1 Mark level<br>2 Wait confirmation candle<br>3 Enter, stop loss<br>4 Take profit<br>5 Journal</div><div class="quote">No strategy wins every time. A good trader loses small and stays in the game.</div>')}
-function openMoney(){localStorage.getItem('binx')=='yes'?ways():money()}
-function money(){show('<button class="back" onclick="home()">← Back</button><h1>💰 Money Making Ways</h1><div class="panel"><h3>Enter phone number to receive code on WhatsApp</h3><input id="phone" placeholder="07XX XXX XXX"><p>Proceed → WhatsApp → screenshot → code</p><input id="code" placeholder="Enter code"><button class="gold" onclick="check()">Unlock</button></div><button class="proceed" onclick="proceed()">Proceed →</button>')}
-function proceed(){let p=phone.value;if(p.length<9)return alert('Enter phone');location.href='https://wa.me/256758031419?text='+encodeURIComponent('Hello BINX, '+myname+', '+p+'. Screenshot, send code.')}
-function check(){code.value.toUpperCase()=='BINX5K'?(localStorage.setItem('binx','yes'),ways()):alert('Wrong code')}
-const W=[['Dropshipping',I.shop,[['Best product on TikTok',I.tiktok,'Search #tiktokmademebuyit, many views, comments asking price.'],['Find supplier',I.boxes,'AliExpress, price + reviews.'],['Make page',I.phone,'TikTok + WhatsApp Business.'],['Post video',I.camera,'Problem, then product solving it.'],['Customer pays',I.pay,'Mobile Money first.'],['Deliver, keep profit',I.deliver,'Supplier sends to customer.']]],
-['TikTok Money',I.tiktok,[['Pick topic',I.tiktok,'One topic.'],['Post daily',I.camera,'Hook 2 sec.'],['Live',I.phone,'Sell, gifts.'],['Brands',I.money,'Pay posts.']]],
-['Affiliate',I.phone,[['Join',I.lap,'Get link.'],['Post',I.camera,'Review + link.'],['Earn',I.money,'Commission.']]],
-['Freelancing',I.lap,[['Skill',I.des,'Design writing.'],['Samples',I.note,'3 samples.'],['Fiverr',I.lap,'Apply daily.'],['Paid',I.money,'Reviews.']]],
-['YouTube',I.vid,[['Topic',I.book,'Lessons.'],['Post weekly',I.camera,'Videos.'],['Ads',I.money,'1000 subs.']]],
-['Selling Notes',I.book,[['PDF notes',I.note,'Neat.'],['Sample',I.paper,'Free page.'],['Sell',I.phone,'WhatsApp PDF.']]],
-['WhatsApp Selling',I.phone,[['Catalogue',I.shop,'Pics prices.'],['Status',I.phone,'Daily.'],['Deliver',I.deliver,'Boda.']]],
-['Facebook Page',I.fb,[['Page',I.fb,'One topic.'],['Post',I.camera,'Daily.'],['Monetise',I.money,'Ads.']]],
-['Graphic Design',I.des,[['Canva',I.des,'Learn.'],['Samples',I.note,'Posters.'],['Clients',I.shop,'Shops.']]],
-['Video Editing',I.camera,[['CapCut',I.vid,'Learn.'],['DM creators',I.phone,'Free edit.'],['Charge',I.money,'Per video.']]],
-['AI Services',I.lap,[['Learn AI',I.lap,'Tools.'],['Offer',I.note,'CV captions.'],['Paid',I.money,'Mobile Money.']]],
-['Online Tutoring',I.edu,[['Subject',I.book,'Know well.'],['Class',I.phone,'WhatsApp.'],['Charge',I.money,'Monthly.']]]];
-function ways(){show('<button class="back" onclick="home()">← Back</button><h1>💰 Online Ways</h1>'+W.map((w,i)=>box(w[1],'🔓 ONLINE',w[0],'Steps down','way('+i+')')).join(''))}
-function way(i){let w=W[i];show('<button class="back" onclick="ways()">← Back</button><img class="hero" src="'+w[1]+'"><h1>'+w[0]+'</h1>'+w[2].map((s,j)=>box(s[1],'STEP '+(j+1),s[0],'Tap open','tog(this)','<div class="explain">'+s[2]+'</div>')+(j<w[2].length-1?'<div class="arrow">↓</div>':'')).join(''))}
-home();
-</script></body></html>
+let myname='Tushabe Benjamin';
+const U=id=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=800&q=80';
+const I={edu:U('photo-1509062522246-3755977927d7'),kids:U('photo-1580582932707-520aed937b7b'),stu:U('photo-1522202176988-66273c2fd55f'),trade:U('photo-1611974789855-9c2a0a7236a3'),chart:U('photo-1590283603385-17ffb3a7f29f'),money:U('photo-1556742049-0cfed4f6a45d'),shop:U('photo-1472851294608-062f824d29cc'),phone:U('photo-1512941937669-90a1b58e7e9c'),lap:U('photo-1496181133206-80ce9b88a853'),vid:U('photo-1611162617213-7d7a39e9b1d7'),book:U('photo-1544716278-ca5e3f4abd8c'),des:U('photo-1561070791-2526d30994b5'),sci:U('photo-1532094349884-543bc11b234d'),globe:U('photo-1521295121783-8a321d551ad2'),math:U('photo-1635372722656-389f87a17b39'),eng:U('photo-1456513080510-7bf3a84b82f8'),re:U('photo-1507692049790-de58290a4334'),bio:U('photo-1530026405186-ed1f139313f8'),chem:U('photo-1603126857599-f6e157fa2fe6'),phy:U('photo-1636466497217-26a8cbeaf0aa'),note:U('photo-1455390582262-044cdead277a'),paper:U('photo-1434030216411-0b793f4b4173'),mount:U('photo-1506905925346-21bda4d32df4'),cloud:U('photo-1534088568595-a066f410bcda'),forest:U('photo-1441974231531-c6227db76b6e'),people:U('photo-1529156069898-49953e39b3ac'),ship:U('photo-1494412574643-ff11b0a5c1c3'),flag:U('photo-1529107386315-e1a2ed48a620'),farm:U('photo-1500382017468-9049fed747ef'),tiktok:U('photo-1611926653458-09294b3142bf'),boxes:U('photo-1586528116311-ad8dd3c8310d'),camera:U('photo-1574717024653-61fd2cf4d44d'),pay:U('photo-1563013544-824ae1b704d3'),deliver:U('photo-1580674285054-bed31e145f59'),chess:U('photo-1528819622765-d6bcf132f793'),risk:U('photo-1454165804606-c3d57bc86b40'),target:U('photo-1460925895917-afdab827c52f'),fb:U('photo-1563986768609-322da13575f3')};
+const about='<div class="about"><b>About this app</b><br>BINX-learn helps candidates pass PLE, UCE, UACE, learn trading, make money online. Black en gold 🖤💛</div>';
+function row(img,n,tag,t,s,fn){return '<div class="row" onclick="'+fn+'"><img src="'+img+'"><div class="num">'+n+'</div><div><span class="tag">'+tag+'</span><h2>'+t+'</h2><p>'+s+'</p></div><div class="arrowR">›</div></div>'}
+function show(h){document.getElementById('app').innerHTML=h+about;scrollTo(0,0)}
+function home(){show('<div class="welcome">Welcome</div><div class="name">'+myname+'</div>'+row(I.edu,1,'FREE','🎓 Education','P7 S4 S6','classes()')+row(I.trade,2,'CHARTS','📈 Trading','Topics Strategies','trading()')+row(I.money,3,'ONLINE','💰 Money Ways','Phone screenshot','openMoney()'))}
+const CL=[
+['P7','PLE',I.kids,[['SST',I.globe,['Location of Africa on Map of World','Physical Features of Africa','Climate of Africa','Veget

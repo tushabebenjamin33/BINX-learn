@@ -1,35 +1,34 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>BINX-learn</title>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#070503;color:#fff8e7;padding:16px 14px 92px}
-.top{display:flex;justify-content:space-between}.logo{font-family:Georgia;color:#e8c476;font-size:29px;font-weight:bold}
-.pill{border:1px solid #a67c2e;color:#e8c476;border-radius:30px;padding:8px 14px;background:#1d1508;font-weight:bold}
-.welcome{color:#c9b995;margin-top:20px}.name{font-family:Georgia;font-size:33px;font-weight:bold}
-.row{display:flex;gap:14px;align-items:center;background:#14100a;border:1.5px solid #a67c2e;border-radius:24px;padding:12px;margin-top:13px;cursor:pointer}
-.row img{width:112px;height:112px;object-fit:cover;border-radius:18px;flex:none}
-.num{background:#eec97e;color:#111;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
-.row h2{font-family:Georgia;font-size:23px;margin:4px 0}.row p{margin:0;color:#d8c9a3}.arrowR{margin-left:auto;color:#e8c476;font-size:28px}
-.tag{background:#eec97e;color:#111;border-radius:30px;padding:4px 10px;font-weight:bold;font-size:11px}
-.back{background:#1d1508;border:1px solid #a67c2e;color:#e8c476;padding:11px 19px;border-radius:30px;margin:16px 0;font-weight:bold}
-.panel,.about{background:#14100a;border:1px solid #a67c2e;border-radius:24px;padding:19px;margin-top:16px;line-height:1.7;color:#e7dcc0}
-input{width:100%;padding:16px;border-radius:16px;border:1px solid #a67c2e;background:#000;color:#fff;font-size:18px;margin:10px 0}
-.proceed{position:fixed;right:16px;bottom:82px;background:#eec97e;border:0;padding:17px 24px;border-radius:19px;font-weight:bold;z-index:9}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0d0a06;display:flex;justify-content:space-around;padding:11px;font-size:13px;text-align:center;z-index:9}
-.nav b{color:#e8c476;font-size:23px;display:block}.gold{background:#eec97e;border:0;padding:14px 23px;border-radius:30px;font-weight:bold}
-.down{text-align:center;color:#e8c476;font-size:28px}.explain{display:none;background:#241a08;border:1px solid #a67c2e;border-radius:0 0 24px 24px;padding:18px;line-height:1.75;margin-top:-8px}
-.hero{width:100%;height:215px;object-fit:cover;border-radius:26px;border:1.5px solid #a67c2e}
-.quote{background:#241a08;border:1px solid #e8c476;border-radius:24px;padding:20px;margin-top:16px;font-family:Georgia;font-size:19px;color:#eec97e;line-height:1.6}
-h1{font-family:Georgia}.candles{display:flex;gap:40px;justify-content:center;background:#0d0a06;border:1px solid #a67c2e;border-radius:24px;padding:24px;text-align:center}
-.candle{width:52px;height:115px;position:relative;margin:32px auto}.candle:before{content:"";position:absolute;left:25px;top:-32px;width:3px;height:180px;background:#fff}.green{background:#16c784}.red{background:#ea3943}
+body{font-family:Arial;background:#070503;color:#fff8e7;padding:16px}
+.logo{font-family:Georgia;color:#e8c476;font-size:29px;font-weight:bold}
+.row{display:flex;gap:13px;align-items:center;background:#14100a;border:1.5px solid #a67c2e;border-radius:24px;padding:12px;margin-top:14px}
+.row img{width:108px;height:108px;object-fit:cover;border-radius:18px}
+.num{background:#eec97e;color:#111;min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+h2{font-family:Georgia;margin:4px 0}p{margin:0;color:#d8c9a3}
+.tag{background:#eec97e;color:#111;border-radius:30px;padding:4px 10px;font-size:11px;font-weight:bold}
+.arr{margin-left:auto;color:#e8c476;font-size:28px}
+.back{background:#1d1508;border:1px solid #a67c2e;color:#e8c476;padding:11px 19px;border-radius:30px;font-weight:bold}
 </style></head><body>
-<div class="top"><span class="logo">BINX-learn</span><span class="pill">✨ 0 XP</span></div><div id="app"></div>
-<div class="nav"><div onclick="home()"><b>⌂</b>Home</div><div onclick="classes()"><b>🎓</b>Learn</div><div onclick="trading()"><b>📈</b>Trading</div><div onclick="openMoney()"><b>💰</b>Money</div></div>
+<div class="logo">BINX-learn</div><div id="app"></div>
 <script>
-let myname='Tushabe Benjamin';
-const U=id=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=800&q=80';
-const I={edu:U('photo-1509062522246-3755977927d7'),kids:U('photo-1580582932707-520aed937b7b'),stu:U('photo-1522202176988-66273c2fd55f'),trade:U('photo-1611974789855-9c2a0a7236a3'),chart:U('photo-1590283603385-17ffb3a7f29f'),money:U('photo-1556742049-0cfed4f6a45d'),shop:U('photo-1472851294608-062f824d29cc'),phone:U('photo-1512941937669-90a1b58e7e9c'),lap:U('photo-1496181133206-80ce9b88a853'),vid:U('photo-1611162617213-7d7a39e9b1d7'),book:U('photo-1544716278-ca5e3f4abd8c'),des:U('photo-1561070791-2526d30994b5'),sci:U('photo-1532094349884-543bc11b234d'),globe:U('photo-1521295121783-8a321d551ad2'),math:U('photo-1635372722656-389f87a17b39'),eng:U('photo-1456513080510-7bf3a84b82f8'),re:U('photo-1507692049790-de58290a4334'),bio:U('photo-1530026405186-ed1f139313f8'),chem:U('photo-1603126857599-f6e157fa2fe6'),phy:U('photo-1636466497217-26a8cbeaf0aa'),note:U('photo-1455390582262-044cdead277a'),paper:U('photo-1434030216411-0b793f4b4173'),mount:U('photo-1506905925346-21bda4d32df4'),cloud:U('photo-1534088568595-a066f410bcda'),forest:U('photo-1441974231531-c6227db76b6e'),people:U('photo-1529156069898-49953e39b3ac'),ship:U('photo-1494412574643-ff11b0a5c1c3'),flag:U('photo-1529107386315-e1a2ed48a620'),farm:U('photo-1500382017468-9049fed747ef'),tiktok:U('photo-1611926653458-09294b3142bf'),boxes:U('photo-1586528116311-ad8dd3c8310d'),camera:U('photo-1574717024653-61fd2cf4d44d'),pay:U('photo-1563013544-824ae1b704d3'),deliver:U('photo-1580674285054-bed31e145f59'),chess:U('photo-1528819622765-d6bcf132f793'),risk:U('photo-1454165804606-c3d57bc86b40'),target:U('photo-1460925895917-afdab827c52f'),fb:U('photo-1563986768609-322da13575f3')};
-const about='<div class="about"><b>About this app</b><br>BINX-learn helps candidates pass PLE, UCE, UACE, learn trading, make money online. Black en gold 🖤💛</div>';
-function row(img,n,tag,t,s,fn){return '<div class="row" onclick="'+fn+'"><img src="'+img+'"><div class="num">'+n+'</div><div><span class="tag">'+tag+'</span><h2>'+t+'</h2><p>'+s+'</p></div><div class="arrowR">›</div></div>'}
-function show(h){document.getElementById('app').innerHTML=h+about;scrollTo(0,0)}
-function home(){show('<div class="welcome">Welcome</div><div class="name">'+myname+'</div>'+row(I.edu,1,'FREE','🎓 Education','P7 S4 S6','classes()')+row(I.trade,2,'CHARTS','📈 Trading','Topics Strategies','trading()')+row(I.money,3,'ONLINE','💰 Money Ways','Phone screenshot','openMoney()'))}
-const CL=[
-['P7','PLE',I.kids,[['SST',I.globe,['Location of Africa on Map of World','Physical Features of Africa','Climate of Africa','Veget
+function row(img,n,tag,t,s,fn){
+return '<div class="row" onclick="'+fn+'"><img src="'+img+'"><div class="num">'+n+'</div><div><span class="tag">'+tag+'</span><h2>'+t+'</h2><p>'+s+'</p></div><div class="arr">›</div></div>';
+}
+function home(){
+document.getElementById("app").innerHTML=
+"<p>Welcome</p><h1>Tushabe Benjamin</h1>"+
+row("https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800",1,"FREE","🎓 Education","P7 S4 S6","edu()")+
+row("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800",2,"CHARTS","📈 Trading","Topics","test()")+
+row("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",3,"ONLINE","💰 Money Ways","Steps","test()");
+}
+function edu(){
+document.getElementById("app").innerHTML=
+'<button class="back" onclick="home()">← Back</button><h1>🎓 Education</h1>'+
+row("https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800",1,"PLE","P7","Candidates","test()")+
+row("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800",2,"UCE","S4","Candidates","test()")+
+row("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800",3,"UACE","S6","Candidates","test()");
+}
+function test(){alert("Button works ✅")}
+home();
+</script></body></html>

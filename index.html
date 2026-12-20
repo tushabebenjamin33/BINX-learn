@@ -46,8 +46,8 @@ input{width:92%;padding:15px;margin:8px 0;border-radius:10px;border:0;font-size:
 <div class="pill xp">XP 270</div>
 </div>
 
-<div class="welcome">Welcome back,</div>
-<div class="name">Tushabe<br>Benjamin</div>
+<div class="welcome">Welcome,</div>
+<div class="name" id="userName">Tushabe<br>Benjamin</div>
 
 <div class="hero">
 <h2>Start with 5K</h2>
@@ -79,7 +79,7 @@ input{width:92%;padding:15px;margin:8px 0;border-radius:10px;border:0;font-size:
 <div class="panel">
 <span class="x" onclick="closeBox()">✕</span>
 <h2>🔒 Unlock ALL 5,000</h2>
-<p>Airtel 0758 031 419<br>Batondana John</p>
+<p>Airtel 0758 031 419<br>Tushabe Benjamin</p>
 <p>After paying, enter phone and code.</p>
 <input id="phone" placeholder="Phone number">
 <input id="code" placeholder="Code">
@@ -153,7 +153,9 @@ alert("🔓 Premium Unlocked");
 document.getElementById("msg").innerHTML="❌ Wrong code";
 }
 }
-show();
+function loadName(){let n=localStorage.getItem("binxName");if(!n){n=prompt("Type your name");if(n)localStorage.setItem("binxName",n);}document.getElementById("userName").innerHTML=n||"Welcome";}
+function changeName(){let n=prompt("Type your name");if(n){localStorage.setItem("binxName",n);loadName();}}
+loadName();show();
 </script>
 </body>
 </html>

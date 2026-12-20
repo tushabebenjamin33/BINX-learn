@@ -1,4 +1,7 @@
 package com.example
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
@@ -45,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -186,7 +190,13 @@ fun BinxAppShell(
 
     BinxLearnTheme(darkTheme = darkTheme) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val isWideScreen = maxWidth >= 600.dp
+            val isWideScreen = maxWidth >= 600.dp 
+            Image(
+painter = painterResource(id = R.drawable.binx_bg),
+contentDescription = null,
+modifier = Modifier.fillMaxSize(),
+contentScale = ContentScale.Crop
+)
 
             val navigateTopTab: (String) -> Unit = { route ->
                 navController.navigate(route) {
@@ -199,7 +209,7 @@ fun BinxAppShell(
             }
 
             Scaffold(
-                containerColor = MaterialTheme.colorScheme.background,
+                containerColor = Color.Transparent,
                 snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
                 bottomBar = {
                     if (showTopChrome && !isWideScreen) {

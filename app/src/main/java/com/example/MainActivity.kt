@@ -82,7 +82,7 @@ fun BinxApp() {
  val percent = if(total==0) 0 else done.size*100/total
  MaterialTheme {
   Surface(color = Black, modifier = Modifier.fillMaxSize()) {
-   Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF1A1205), Black)))) {
+   Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF5C4308),Color(0xFF1A1205), Black)))) {
     Header(xp) { screen = "Profile" }
     Box(Modifier.weight(1f)) {
      when {
@@ -124,7 +124,7 @@ fun Header(xp:Int,profile:()->Unit) {
 @Composable
 fun TitleBlock(tag:String,title:String,sub:String) {
  Text("‹  $tag  🔓", color=Gold, modifier=Modifier.padding(horizontal=16.dp).border(1.dp,Gold,RoundedCornerShape(20.dp)).padding(horizontal=12.dp,vertical=5.dp))
- Text(title, color=Cream, fontSize=40.sp, fontFamily=FontFamily.Serif, fontWeight=FontWeight.Bold, modifier=Modifier.padding(horizontal=16.dp,vertical=8.dp))
+ Text(title, color=Cream, fontSize=40.sp,lineHeight=46.sp,fontFamily=FontFamily.Serif, fontWeight=FontWeight.Bold, modifier=Modifier.padding(horizontal=16.dp,vertical=8.dp))
  Text(sub, color=Grey, modifier=Modifier.padding(horizontal=16.dp))
  Spacer(Modifier.height(14.dp))
 }

@@ -25,9 +25,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-val Black = Color(0xFF050505)
-val CardBg = Color(0xFF14100A)
-val Gold = Color(0xFFD4A017)
+val Black = Color(0xFF2A1D05)
+val CardBg = Color(0xFF3D2A08)
+val Gold = Color(0xFFF5C542)
 val LightGold = Color(0xFFFFE9B0)
 val Cream = Color(0xFFFFF6DE)
 val Grey = Color(0xFFCFC4A5)

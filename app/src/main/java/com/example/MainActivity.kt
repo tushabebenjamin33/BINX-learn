@@ -354,7 +354,10 @@ fun Payment(back:()->Unit,paid:()->Unit){
    OutlinedTextField(code,{code=it},label={Text("Unlock code")},modifier=Modifier.fillMaxWidth().padding(top=8.dp),colors=OutlinedTextFieldDefaults.colors(focusedTextColor=Cream,unfocusedTextColor=Cream,focusedBorderColor=Gold,unfocusedBorderColor=Gold))
    if(error.isNotEmpty()) Text(error,color=Color.Red,modifier=Modifier.padding(top=6.dp))
    Button(onClick={
-    if(code.trim().uppercase()=="BINX2026") paid() else error="❌ Wrong code. Pay first, get code on WhatsApp."
+    if(code.trim().uppercase() in setOf(
+"BINX-7K4P9","BINX-2M8QX","BINX-9T3RD","BINX-5W6ZA","BINX-8N1KF",
+"BINX-4J7VB","BINX-6C2HS","BINX-3P9ME","BINX-1X5TG","BINX-0Q8LU"
+)) paid()  else error="❌ Wrong code. Pay first, get code on WhatsApp."
    },colors=ButtonDefaults.buttonColors(containerColor=Gold),modifier=Modifier.padding(top=12.dp)){
     Text("🔓 Unlock with Code",color=Black,fontWeight=FontWeight.Bold)
    }
